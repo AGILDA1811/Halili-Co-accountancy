@@ -1,0 +1,97 @@
+import { company } from "@/lib/site";
+import { oneLine } from "@/lib/sanitize";
+import type { EnquiryInput } from "@/lib/enquiry";
+
+export class EmailDeliveryError extends Error {
+  constructor(readonly code: "NOT_CONFIGURED" | "SEND_FAILED") {
+    super(code);
+  }
+}
+
+function safeFrom(): string | null {
+  const from = process.env.EMAIL_FROM?.trim();
+  if (!from || /[\r\n]/.test(from) || from.length > 200) {
+    return null;
+  }
+  return from;
+}
+
+function practiceInbox(): string | null {
+  const to = oneLine(process.env.CONTACT_TO?.trim() || company.email);
+  return /^[^\s@]+@[^\s@]+$/.test(to) ? to : null;
+}
+
+function londonStamp(): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "Europe/London",
+  }).format(new Date());
+}
+
+export async function sendEnquiryEmails(
+  enquiry: Pick<EnquiryInput, "name" | "email" | "phone" | "service" | "message">,
+): Promise<{ delivered: true }> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = safeFrom();
+  const to = practiceInbox();
+  if (!apiKey || !from || !to) {
+    throw new EmailDeliveryError("NOT_CONFIGURED");
+  }
+
+  const { Resend } = await import("resend");
+  const resend = new Resend(apiKey);
+  const phone = enquiry.phone ? enquiry.phone : "Not provided";
+  const message = enquiry.message ? enquiry.message : "Not provided";
+
+  const notification = await resend.emails.send({
+    from,
+    to: [to],
+    replyTo: enquiry.email,
+    subject: `Website enquiry — ${enquiry.service}`,
+    text: [
+      "New website enquiry",
+      "",
+      `Received: ${londonStamp()}`,
+      `Name: ${enquiry.name}`,
+      `Email: ${enquiry.email}`,
+      `Phone: ${phone}`,
+      `Service: ${enquiry.service}`,
+      "",
+      "About the business:",
+      message,
+      "",
+      "Reply to this message to reach the sender.",
+    ].join("\n"),
+  });
+
+  if (notification.error) {
+    console.error("enquiry_email_failed");
+    throw new EmailDeliveryError("SEND_FAILED");
+  }
+
+  if (process.env.SEND_AUTOREPLY === "true") {
+    const autoReply = await resend.emails.send({
+      from,
+      to: [enquiry.email],
+      replyTo: to,
+      subject: "We have received your message — Halili & Co Accountancy",
+      text: [
+        `Hello ${enquiry.name},`,
+        "",
+        "Thank you for contacting Halili & Co Accountancy. We have received your message and will come back within one working day.",
+        "",
+        "This is an automatic confirmation. Please wait until we agree a secure way to share documents before sending tax records or identification.",
+        "",
+        "Halili & Co Accountancy",
+        `${company.street}, ${company.locality} ${company.postcode}`,
+        company.email,
+      ].join("\n"),
+    });
+    if (autoReply.error) {
+      console.error("enquiry_autoreply_failed");
+    }
+  }
+
+  return { delivered: true };
+}

@@ -1,0 +1,137 @@
+export const company = {
+  legalName: "Halili & Co Accountancy Ltd",
+  tradingName: "Halili & Co. Accountancy",
+  companyNumber: "17587715",
+  email: "info@haliliaccountancy.co.uk",
+  street: "37 Mill Street",
+  locality: "Bedford",
+  postcode: "MK40 3EU",
+  country: "United Kingdom",
+} as const;
+
+function publicText(name: string, max: number): string {
+  const raw = process.env[name]?.trim() ?? "";
+  if (!raw || raw.length > max || /[<>]/.test(raw) || /[\r\n]/.test(raw)) {
+    return "";
+  }
+  return raw;
+}
+
+export function publicPhone(): string {
+  const raw = publicText("NEXT_PUBLIC_PHONE", 30);
+  return /^[0-9+().\s-]{7,30}$/.test(raw) ? raw : "";
+}
+
+export function publicOpeningHours(): string {
+  return publicText("NEXT_PUBLIC_OPENING_HOURS", 120);
+}
+
+export function canonicalSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://haliliaccountancy.co.uk";
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return "https://haliliaccountancy.co.uk";
+  }
+}
+
+export const nav = [
+  { href: "/#services", label: "Services" },
+  { href: "/#software", label: "Xero & QuickBooks" },
+  { href: "/#how", label: "How we work" },
+  { href: "/#print", label: "Print & stationery" },
+  { href: "/#about", label: "About" },
+] as const;
+
+export const services = [
+  {
+    number: "01",
+    title: "Accounting & year-end accounts",
+    description:
+      "Annual accounts for limited companies and sole traders, filing with Companies House, confirmation statements and corporation tax returns.",
+  },
+  {
+    number: "02",
+    title: "Bookkeeping",
+    description:
+      "Monthly or quarterly bookkeeping in Xero or QuickBooks: bank reconciliations, receipts, invoices and management reports you can actually read.",
+  },
+  {
+    number: "03",
+    title: "Making Tax Digital (MTD)",
+    description:
+      "Getting sole traders and landlords ready for MTD for Income Tax — software set-up, digital records and quarterly updates to HMRC.",
+  },
+  {
+    number: "04",
+    title: "VAT returns",
+    description:
+      "VAT registration, scheme advice (standard, flat rate, cash accounting) and MTD-compliant quarterly returns, checked and filed on time.",
+  },
+  {
+    number: "05",
+    title: "Payroll & CIS",
+    description:
+      "Weekly or monthly payroll with RTI submissions, payslips, pensions auto-enrolment and P60s — plus CIS returns and statements for contractors and subcontractors.",
+  },
+  {
+    number: "06",
+    title: "Self Assessment & tax",
+    description:
+      "Personal tax returns for the self-employed, landlords and company directors, with HMRC registration and correspondence handled for you.",
+  },
+] as const;
+
+export const marquee = [
+  "Xero",
+  "QuickBooks",
+  "Making Tax Digital",
+  "HMRC",
+  "Companies House",
+  "CIS",
+  "RTI Payroll",
+] as const;
+
+export const software = [
+  {
+    name: "Xero",
+    body: "Cloud accounting for small businesses and limited companies. We look after your bank feeds, invoicing, VAT and MTD submissions, and payroll in Xero.",
+    tags: ["Set-up & migration", "Bank reconciliation", "MTD VAT filing", "Training"],
+  },
+  {
+    name: "QuickBooks",
+    body: "Popular with sole traders, landlords and growing businesses. We keep your QuickBooks records tidy and ready for MTD for Income Tax, VAT and year end.",
+    tags: ["Set-up & migration", "Receipt capture", "MTD for Income Tax", "Training"],
+  },
+] as const;
+
+export const steps = [
+  {
+    numeral: "i.",
+    title: "Free consultation",
+    body: "In person at Mill Street, by phone or video. We learn how your business runs.",
+  },
+  {
+    numeral: "ii.",
+    title: "Fixed-fee quote",
+    body: "A clear monthly or annual price in writing. No hourly billing, no hidden extras.",
+  },
+  {
+    numeral: "iii.",
+    title: "Easy onboarding",
+    body: "We handle the switch from your old accountant and set up your software.",
+  },
+  {
+    numeral: "iv.",
+    title: "Deadlines handled",
+    body: "We track every HMRC and Companies House date and remind you well ahead.",
+  },
+] as const;
+
+export const printTags = [
+  "Printing & copying",
+  "Scanning",
+  "Business cards & flyers",
+  "Office stationery",
+  "School supplies",
+] as const;

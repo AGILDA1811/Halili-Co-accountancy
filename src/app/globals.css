@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jost), "Segoe UI", sans-serif;
+  --font-serif: var(--font-cormorant), Palatino, "Palatino Linotype", serif;
+  --color-paper: #f5f3ef;
+  --color-ink: #2e2d2b;
+  --color-clay: #a8705c;
+  --color-clay-deep: #8e5b48;
+  --color-blush: #d7a38f;
+  --color-line: #ddd7cf;
+  --color-muted: #4a4845;
+  --color-stone: #5b5955;
+  --color-label: #6b6864;
+  --color-sand: #ede8e1;
+  --color-chip: #8a847c;
+  --color-photo: #dcd4c9;
+  --color-portrait: #45433f;
+  --color-rule: #7e786f;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e7d3cb;
+  color: var(--color-ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay-deep);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4.5rem;
+  z-index: 80;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.75rem 1.1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.page {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-inline: 2rem;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  line-height: 1.4;
+  color: var(--color-clay-deep);
+  text-transform: uppercase;
+}
+
+.display {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 0.9rem 1.7rem;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-primary:hover {
+  background: #3b3a38;
+}
+
+.btn-secondary {
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn-secondary:hover {
+  background: var(--color-sand);
+}
+
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.service-row {
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 160ms ease;
+}
+
+.service-row:hover,
+.service-row:focus-within {
+  background: var(--color-sand);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 1px solid var(--color-chip);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 14px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.85rem 0;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 12px) 55%,
+    calc(100% - 7px) 55%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 1.5rem;
+}
+
+.hc-track {
+  display: flex;
+  width: max-content;
+  gap: 4rem;
+  animation: hc-marquee 38s linear infinite;
+}
+
+@keyframes hc-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hc-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+    padding-inline: 1.25rem;
+  }
+
+  .hc-marquee-copy {
+    display: none;
+  }
+
+  .service-row {
+    transition: none;
+  }
+}

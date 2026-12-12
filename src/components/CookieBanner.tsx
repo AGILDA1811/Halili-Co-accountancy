@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const COOKIE = "hc_cookie_consent";
 const MAX_AGE = 60 * 60 * 24 * 180;
+const CHANGE_EVENT = "hc:cookie-change";
 
 type Choice = "essential" | "analytics";
+type Snapshot = Choice | "none" | "unknown";
 
 function readChoice(): Choice | null {
   const match = document.cookie.split("; ").find((row) => row.startsWith(`${COOKIE}=`));
@@ -17,7 +19,16 @@ function readChoice(): Choice | null {
 function writeChoice(choice: Choice) {
   const secure = window.location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${COOKIE}=${choice}; Max-Age=${MAX_AGE}; Path=/; SameSite=Lax${secure}`;
+  window.dispatchEvent(new Event(CHANGE_EVENT));
 }
+
+function subscribe(callback: () => void) {
+  window.addEventListener(CHANGE_EVENT, callback);
+  return () => window.removeEventListener(CHANGE_EVENT, callback);
+}
+
+const getSnapshot = (): Snapshot => readChoice() ?? "none";
+const getServerSnapshot = (): Snapshot => "unknown";
 
 function loadPlausible(nonce?: string) {
   const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
@@ -36,29 +47,27 @@ function loadPlausible(nonce?: string) {
 }
 
 export function CookieBanner({ nonce }: { nonce?: string }) {
-  const [open, setOpen] = useState(false);
+  const choice = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [reopened, setReopened] = useState(false);
 
   useEffect(() => {
-    const existing = readChoice();
-    if (existing === "analytics") {
-      loadPlausible(nonce);
-    } else if (!existing) {
-      setOpen(true);
-    }
-    const reopen = () => setOpen(true);
+    const reopen = () => setReopened(true);
     window.addEventListener("hc:open-cookies", reopen);
     return () => window.removeEventListener("hc:open-cookies", reopen);
-  }, [nonce]);
+  }, []);
 
-  function choose(choice: Choice) {
-    writeChoice(choice);
-    setOpen(false);
+  useEffect(() => {
     if (choice === "analytics") {
       loadPlausible(nonce);
     }
+  }, [choice, nonce]);
+
+  function choose(next: Choice) {
+    setReopened(false);
+    writeChoice(next);
   }
 
-  if (!open) {
+  if (!reopened && choice !== "none") {
     return null;
   }
 
@@ -67,27 +76,36 @@ export function CookieBanner({ nonce }: { nonce?: string }) {
       role="dialog"
       aria-labelledby="cookie-title"
       aria-describedby="cookie-copy"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper"
+      className="mobile-menu fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-md"
     >
-      <div className="page flex flex-wrap items-end justify-between gap-6 py-5">
-        <div className="max-w-2xl">
-          <p id="cookie-title" className="font-serif text-2xl">
-            Cookies
-          </p>
-          <p id="cookie-copy" className="mt-2 text-sm leading-relaxed font-light text-muted">
-            We use a necessary cookie to protect the contact form. Analytics stays off unless you
-            allow it. Read the{" "}
-            <Link href="/cookies" className="underline">
-              cookie policy
-            </Link>
-            .
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <button type="button" className="btn btn-secondary" onClick={() => choose("essential")}>
+      <div className="card-float p-6">
+        <p id="cookie-title" className="font-serif text-[24px] font-medium">
+          A note on cookies
+        </p>
+        <p
+          id="cookie-copy"
+          className="mt-2 text-sm leading-relaxed font-light text-muted"
+        >
+          We use a necessary cookie to protect the contact form. Analytics stays off
+          unless you allow it. Read the{" "}
+          <Link href="/cookies" className="underline underline-offset-2">
+            cookie policy
+          </Link>
+          .
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            className="btn btn-secondary min-h-[42px] px-5 text-[14px]"
+            onClick={() => choose("essential")}
+          >
             Essential only
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => choose("analytics")}>
+          <button
+            type="button"
+            className="btn btn-primary min-h-[42px] px-5 text-[14px]"
+            onClick={() => choose("analytics")}
+          >
             Accept analytics
           </button>
         </div>

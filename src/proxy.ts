@@ -8,7 +8,7 @@ import {
 
 const MAX_CONTACT_BYTES = 16_384;
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === "/api/contact" && request.method === "POST") {
     const length = Number(request.headers.get("content-length") ?? "0");
     if (Number.isFinite(length) && length > MAX_CONTACT_BYTES) {

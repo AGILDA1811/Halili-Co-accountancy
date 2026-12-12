@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { Contact } from "@/components/Contact";
 import {
   About,
+  Faq,
   Hero,
   HowWeWork,
   Marquee,
@@ -36,6 +37,7 @@ export default async function HomePage() {
       <HowWeWork />
       <PrintSection />
       <About />
+      <Faq />
       <Contact />
     </main>
   );

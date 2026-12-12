@@ -83,7 +83,13 @@ export function ContactForm({ nonce }: { nonce?: string }) {
   }, []);
 
   useEffect(() => {
-    if (!scriptReady || !siteKey || !widgetRef.current || !window.turnstile || widgetId.current) {
+    if (
+      !scriptReady ||
+      !siteKey ||
+      !widgetRef.current ||
+      !window.turnstile ||
+      widgetId.current
+    ) {
       return;
     }
     widgetId.current = window.turnstile.render(widgetRef.current, {
@@ -179,7 +185,25 @@ export function ContactForm({ nonce }: { nonce?: string }) {
 
   if (done) {
     return (
-      <div className="rounded-sm border border-line bg-white px-7 py-10 md:px-11" role="status">
+      <div
+        className="rounded-2xl border border-sage/20 bg-sage-soft/60 px-7 py-10 md:px-10"
+        role="status"
+      >
+        <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-sage text-white">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          </svg>
+        </span>
         <h3 ref={successRef} tabIndex={-1} className="font-serif text-4xl font-medium">
           Message received.
         </h3>
@@ -202,12 +226,11 @@ export function ContactForm({ nonce }: { nonce?: string }) {
   }
 
   return (
-    <form
-      className="flex flex-col gap-6 rounded-sm border border-line bg-white px-6 py-8 md:px-11 md:py-11"
-      onSubmit={onSubmit}
-      noValidate
-    >
-      <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+    <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
+      <div
+        className="absolute -left-[9999px] h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
         <label>
           Company website
           <input
@@ -219,7 +242,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
           />
         </label>
       </div>
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-5">
         <label className="field" htmlFor={`${baseId}-name`}>
           Full name
           <input
@@ -234,7 +257,10 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             onChange={(event) => update("name", event.target.value)}
           />
           {errors.name ? (
-            <span id={`${baseId}-name-error`} className="text-sm text-clay-deep">
+            <span
+              id={`${baseId}-name-error`}
+              className="text-[13px] font-normal text-clay-deep"
+            >
               {errors.name}
             </span>
           ) : null}
@@ -253,15 +279,20 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             onChange={(event) => update("email", event.target.value)}
           />
           {errors.email ? (
-            <span id={`${baseId}-email-error`} className="text-sm text-clay-deep">
+            <span
+              id={`${baseId}-email-error`}
+              className="text-[13px] font-normal text-clay-deep"
+            >
               {errors.email}
             </span>
           ) : null}
         </label>
       </div>
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-5">
         <label className="field" htmlFor={`${baseId}-phone`}>
-          Phone <span className="text-label">(optional)</span>
+          <span>
+            Phone <span className="font-normal text-label">(optional)</span>
+          </span>
           <input
             id={`${baseId}-phone`}
             name="phone"
@@ -273,7 +304,10 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             onChange={(event) => update("phone", event.target.value)}
           />
           {errors.phone ? (
-            <span id={`${baseId}-phone-error`} className="text-sm text-clay-deep">
+            <span
+              id={`${baseId}-phone-error`}
+              className="text-[13px] font-normal text-clay-deep"
+            >
               {errors.phone}
             </span>
           ) : null}
@@ -299,14 +333,19 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             ))}
           </select>
           {errors.service ? (
-            <span id={`${baseId}-service-error`} className="text-sm text-clay-deep">
+            <span
+              id={`${baseId}-service-error`}
+              className="text-[13px] font-normal text-clay-deep"
+            >
               {errors.service}
             </span>
           ) : null}
         </label>
       </div>
       <label className="field" htmlFor={`${baseId}-message`}>
-        About your business <span className="text-label">(optional)</span>
+        <span>
+          About your business <span className="font-normal text-label">(optional)</span>
+        </span>
         <textarea
           id={`${baseId}-message`}
           name="message"
@@ -317,7 +356,10 @@ export function ContactForm({ nonce }: { nonce?: string }) {
           onChange={(event) => update("message", event.target.value)}
         />
         {errors.message ? (
-          <span id={`${baseId}-message-error`} className="text-sm text-clay-deep">
+          <span
+            id={`${baseId}-message-error`}
+            className="text-[13px] font-normal text-clay-deep"
+          >
             {errors.message}
           </span>
         ) : null}
@@ -326,7 +368,9 @@ export function ContactForm({ nonce }: { nonce?: string }) {
         <div>
           <div ref={widgetRef} className="min-h-16" />
           {errors.turnstileToken ? (
-            <p className="text-sm text-clay-deep">{errors.turnstileToken}</p>
+            <p className="text-[13px] font-normal text-clay-deep">
+              {errors.turnstileToken}
+            </p>
           ) : null}
           <Script
             src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -337,11 +381,18 @@ export function ContactForm({ nonce }: { nonce?: string }) {
         </div>
       ) : null}
       {formError ? (
-        <p role="alert" className="text-sm text-clay-deep">
+        <p
+          role="alert"
+          className="rounded-xl bg-peach/60 px-4 py-3 text-sm text-clay-deep"
+        >
           {formError}
         </p>
       ) : null}
-      <button type="submit" className="btn btn-primary mt-2 self-start" disabled={pending || !csrfToken}>
+      <button
+        type="submit"
+        className="btn btn-primary mt-2 w-full sm:w-auto sm:self-start"
+        disabled={pending || !csrfToken}
+      >
         {pending ? "Sending…" : "Begin the conversation →"}
       </button>
     </form>

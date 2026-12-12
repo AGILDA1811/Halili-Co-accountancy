@@ -1,14 +1,17 @@
 import Link from "next/link";
 
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
-import { LogoMark } from "@/components/Logo";
+import { ArrowRightIcon } from "@/components/icons";
+import { Logo } from "@/components/Logo";
 import { company, publicPhone } from "@/lib/site";
 
 const explore = [
   { href: "/#services", label: "Services" },
+  { href: "/#software", label: "Xero & QuickBooks" },
   { href: "/#how", label: "How we work" },
   { href: "/#print", label: "Print & stationery" },
   { href: "/#about", label: "About" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -17,57 +20,82 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-sand">
-      <div className="page flex flex-wrap justify-between gap-12 pt-16 pb-10">
-        <div className="flex max-w-sm flex-col gap-4">
-          <LogoMark className="h-14 w-11" />
-          <p className="font-serif text-[22px] leading-snug">
-            Accounting, tax and payroll for small businesses in Bedford and across the UK.
-          </p>
+    <footer className="dark-glow bg-night text-paper">
+      <div className="page">
+        <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/10 py-16 md:py-20">
+          <h2 className="display max-w-2xl text-[40px] md:text-[60px]">
+            Ready for <span className="text-gradient-light italic">calmer</span>{" "}
+            deadlines?
+          </h2>
+          <Link href="/#contact" className="btn btn-accent">
+            Book a free consultation
+            <ArrowRightIcon size={17} />
+          </Link>
         </div>
-        <nav aria-label="Explore" className="flex min-w-40 flex-col gap-3 text-[15px]">
-          <p className="mb-1 text-xs tracking-[0.25em] text-label">EXPLORE</p>
-          {explore.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-clay-deep">
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex max-w-xs flex-col gap-3 text-[15px] leading-relaxed">
-          <p className="mb-1 text-xs tracking-[0.25em] text-label">OFFICE</p>
-          <p>
-            {company.street}
-            <br />
-            {company.locality} {company.postcode}
-          </p>
-          <a className="hover:text-clay-deep" href={`mailto:${company.email}`}>
-            {company.email}
-          </a>
-          {phone ? (
-            <a className="hover:text-clay-deep" href={`tel:${phone.replace(/\s/g, "")}`}>
-              {phone}
+
+        <div className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="flex max-w-sm flex-col gap-6">
+            <Logo variant="light" />
+            <p className="text-[15.5px] leading-relaxed font-light text-paper/70">
+              Accounting, tax and payroll for small businesses in Bedford and across the
+              UK.
+            </p>
+          </div>
+          <nav aria-label="Explore" className="flex flex-col gap-3 text-[15px]">
+            <p className="mb-2 text-[11px] tracking-[0.25em] text-paper/50">EXPLORE</p>
+            {explore.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="self-start text-paper/80 transition-colors hover:text-blush"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex flex-col gap-3 text-[15px] leading-relaxed">
+            <p className="mb-2 text-[11px] tracking-[0.25em] text-paper/50">OFFICE</p>
+            <p className="text-paper/80">
+              {company.street}
+              <br />
+              {company.locality} {company.postcode}
+            </p>
+            <a
+              className="self-start text-paper/80 transition-colors hover:text-blush"
+              href={`mailto:${company.email}`}
+            >
+              {company.email}
             </a>
-          ) : null}
+            {phone ? (
+              <a
+                className="self-start text-paper/80 transition-colors hover:text-blush"
+                href={`tel:${phone.replace(/\s/g, "")}`}
+              >
+                {phone}
+              </a>
+            ) : null}
+          </div>
         </div>
-      </div>
-      <div className="page flex flex-wrap items-start justify-between gap-4 border-t border-line py-6 text-[13px] leading-relaxed text-stone">
-        <p className="max-w-3xl">
-          © {year} {company.legalName}. Registered in England and Wales, company no.{" "}
-          {company.companyNumber}. Registered office: {company.street}, {company.locality}{" "}
-          {company.postcode}.
-        </p>
-        <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/privacy" className="hover:text-ink">
-            Privacy policy
-          </Link>
-          <Link href="/terms" className="hover:text-ink">
-            Terms
-          </Link>
-          <Link href="/cookies" className="hover:text-ink">
-            Cookies
-          </Link>
-          <CookieSettingsButton />
-        </nav>
+
+        <div className="flex flex-wrap items-start justify-between gap-4 border-t border-white/10 py-7 text-[13px] leading-relaxed text-paper/55">
+          <p className="max-w-3xl">
+            © {year} {company.legalName}. Registered in England and Wales, company no.{" "}
+            {company.companyNumber}. Registered office: {company.street},{" "}
+            {company.locality} {company.postcode}.
+          </p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/privacy" className="hover:text-paper">
+              Privacy policy
+            </Link>
+            <Link href="/terms" className="hover:text-paper">
+              Terms
+            </Link>
+            <Link href="/cookies" className="hover:text-paper">
+              Cookies
+            </Link>
+            <CookieSettingsButton />
+          </nav>
+        </div>
       </div>
     </footer>
   );

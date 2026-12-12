@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { RevealObserver } from "@/components/RevealObserver";
 import { canonicalSiteUrl, company } from "@/lib/site";
 
 import "./globals.css";
@@ -53,7 +54,9 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
@@ -66,6 +69,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {children}
         <Footer />
         <CookieBanner nonce={nonce} />
+        <RevealObserver />
       </body>
     </html>
   );

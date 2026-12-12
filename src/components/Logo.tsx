@@ -32,7 +32,9 @@ export function Logo({ variant = "ink" }: { variant?: "ink" | "light" }) {
         <span className="font-serif text-[20px] leading-none font-medium tracking-[0.08em] sm:text-2xl">
           HALILI &amp; CO.
         </span>
-        <span className="text-[10px] tracking-[0.28em] text-clay-deep sm:tracking-[0.42em]">
+        <span
+          className={`text-[10px] tracking-[0.28em] sm:tracking-[0.42em] ${variant === "light" ? "text-blush" : "text-clay-deep"}`}
+        >
           ACCOUNTANCY
         </span>
       </span>

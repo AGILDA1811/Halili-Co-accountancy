@@ -9,21 +9,21 @@ export default function OpenGraphImage() {
     (
       <div
         style={{
-          background: "#F5F3EF",
+          background: "#F7F5F2",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          color: "#2E2D2B",
+          color: "#3C3C3C",
         }}
       >
-        <div style={{ fontSize: 24, letterSpacing: 6, color: "#8E5B48" }}>
+        <div style={{ fontSize: 24, letterSpacing: 6, color: "#8A5A47" }}>
           ACCOUNTANTS IN BEDFORD
         </div>
         <div style={{ fontSize: 84, marginTop: 24, lineHeight: 1 }}>Clear numbers.</div>
-        <div style={{ fontSize: 84, lineHeight: 1.05, color: "#A8705C" }}>Calm deadlines.</div>
+        <div style={{ fontSize: 84, lineHeight: 1.05, color: "#A8735F" }}>Calm deadlines.</div>
         <div style={{ fontSize: 28, marginTop: 36 }}>Halili & Co. Accountancy</div>
       </div>
     ),

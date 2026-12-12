@@ -3,16 +3,21 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
+  BuildingIcon,
   CheckIcon,
   ClockIcon,
+  HardHatIcon,
+  HomeIcon,
   PlusIcon,
   PrinterIcon,
   ShieldIcon,
   SparkIcon,
+  UserIcon,
   serviceIcons,
 } from "@/components/icons";
 import { LogoMark } from "@/components/Logo";
 import {
+  audiences,
   company,
   faqs,
   highlights,
@@ -158,15 +163,15 @@ export function Hero() {
             </span>
             Accountants in Bedford · Serving clients across the UK
           </p>
-          <h1 className="display intro intro-2 mt-8 text-[52px] sm:text-[68px] lg:text-[92px] lg:leading-[0.98]">
+          <h1 className="display intro intro-2 mt-8 text-[48px] sm:text-[64px] lg:text-[84px] lg:leading-[1.02]">
             Clear numbers.
             <br />
-            <span className="text-gradient italic">Calm</span> deadlines.
+            <span className="text-shine italic">Calm</span> deadlines.
           </h1>
-          <p className="intro intro-3 mt-8 max-w-xl text-[18.5px] leading-relaxed font-light text-muted">
-            Bookkeeping, VAT, payroll and tax for sole traders, landlords and small
-            limited companies — handled properly, explained plainly, and filed on time
-            with HMRC and Companies House.
+          <p className="intro intro-3 mt-7 max-w-xl text-[18px] leading-relaxed font-light text-muted">
+            Friendly, fixed-fee accountants for sole traders, landlords and small limited
+            companies. We handle your bookkeeping, VAT, payroll and tax, explain it in
+            plain English and file it on time with HMRC and Companies House.
           </p>
           <div className="intro intro-4 mt-10 flex flex-wrap gap-3.5">
             <Link href="/#contact" className="btn btn-primary">
@@ -179,12 +184,12 @@ export function Hero() {
           </div>
           <ul className="intro intro-4 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[14px] text-muted">
             {[
+              "Free first consultation",
               "Fixed-fee quotes",
               "Reply within one working day",
-              "Xero & QuickBooks",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sage-soft text-sage">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-peach text-clay-deep">
                   <CheckIcon size={12} strokeWidth={2.4} />
                 </span>
                 {item}
@@ -264,6 +269,74 @@ export function Statement() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Who we help                                                         */
+/* ------------------------------------------------------------------ */
+
+const audienceIcons = {
+  user: UserIcon,
+  home: HomeIcon,
+  building: BuildingIcon,
+  hardhat: HardHatIcon,
+} as const;
+
+export function WhoWeHelp() {
+  return (
+    <section id="who" className="page scroll-mt-24 pt-24 md:pt-32">
+      <div className="mb-14 max-w-3xl" data-reveal>
+        <p className="eyebrow">Who we help</p>
+        <h2 className="display text-[44px] md:text-[64px]">
+          Find the help that <span className="text-gradient italic">fits you.</span>
+        </h2>
+        <p className="mt-5 max-w-xl text-[17px] leading-relaxed font-light text-muted">
+          Not sure what you need? Start with what describes you best and we&apos;ll take
+          it from there.
+        </p>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {audiences.map((audience, index) => {
+          const Icon = audienceIcons[audience.icon];
+          return (
+            <Link
+              key={audience.title}
+              href="/#contact"
+              data-reveal={String(index + 1)}
+              className="audience-card group flex flex-col p-7"
+            >
+              <span className="audience-icon">
+                <Icon size={26} />
+              </span>
+              <h3 className="mt-6 font-serif text-[26px] leading-tight">
+                {audience.title}
+              </h3>
+              <p className="mt-2.5 flex-1 text-[15px] leading-relaxed font-light text-muted">
+                {audience.body}
+              </p>
+              <ul className="mt-5 flex list-none flex-wrap gap-1.5 p-0">
+                {audience.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full bg-peach px-2.5 py-1 text-[12px] text-clay-deep"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-clay-deep">
+                Get a quote
+                <ArrowRightIcon
+                  size={15}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
@@ -357,7 +430,7 @@ export function Software() {
               className="card service-card relative flex flex-col gap-6 bg-white p-8 md:p-11"
             >
               <div className="flex items-center gap-5">
-                <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-ink to-night font-serif text-2xl font-semibold text-blush shadow-lg">
+                <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-ink to-night font-serif text-2xl font-bold text-blush shadow-lg">
                   {softwareMarks[index]}
                 </span>
                 <h3 className="text-[40px] font-medium tracking-tight">{product.name}</h3>
@@ -368,7 +441,7 @@ export function Software() {
               <ul className="mt-auto flex list-none flex-wrap gap-2.5 p-0">
                 {product.tags.map((tag) => (
                   <li key={tag} className="chip">
-                    <CheckIcon size={13} className="text-sage" strokeWidth={2.2} />
+                    <CheckIcon size={13} className="text-clay" strokeWidth={2.2} />
                     {tag}
                   </li>
                 ))}

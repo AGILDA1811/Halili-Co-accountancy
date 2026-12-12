@@ -4,12 +4,13 @@ type LogoMarkProps = {
 };
 
 export function LogoMark({ className, variant = "ink" }: LogoMarkProps) {
-  const ink = variant === "light" ? "#F5F3EF" : "#3B3A38";
-  const clay = variant === "light" ? "#C48B75" : "#A8705C";
+  // Brand sheet: charcoal + rose gold on light, white + light rose when reversed.
+  const ink = variant === "light" ? "#FFFFFF" : "#3C3C3C";
+  const clay = variant === "light" ? "#E0BFB1" : "#A8735F";
 
   return (
     <svg viewBox="0 0 90 124" className={className} aria-hidden="true">
-      <g fill={ink} opacity={variant === "light" ? 0.85 : 1}>
+      <g fill={ink}>
         <rect x="0" y="18" width="8" height="88" />
         <rect x="81" y="18" width="8" height="88" />
         <rect x="8" y="60" width="17" height="6" />
@@ -33,7 +34,7 @@ export function Logo({ variant = "ink" }: { variant?: "ink" | "light" }) {
           HALILI &amp; CO.
         </span>
         <span
-          className={`text-[10px] tracking-[0.28em] sm:tracking-[0.42em] ${variant === "light" ? "text-blush" : "text-clay-deep"}`}
+          className={`text-[10px] tracking-[0.28em] sm:tracking-[0.42em] ${variant === "light" ? "text-blush" : "text-clay"}`}
         >
           ACCOUNTANCY
         </span>

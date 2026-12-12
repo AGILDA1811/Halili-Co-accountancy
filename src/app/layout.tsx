@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Cardo, Poppins } from "next/font/google";
 import { headers } from "next/headers";
 
 import { CookieBanner } from "@/components/CookieBanner";
@@ -10,18 +10,19 @@ import { canonicalSiteUrl, company } from "@/lib/site";
 
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
+// Brand typefaces: Cardo for headings, Poppins (Light) for text.
+const serif = Cardo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-cardo",
   display: "swap",
 });
 
-const sans = Jost({
+const sans = Poppins({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-jost",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-poppins",
   display: "swap",
 });
 

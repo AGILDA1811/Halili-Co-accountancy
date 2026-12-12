@@ -140,6 +140,37 @@ export const PrinterIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const UserIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 20a7 7 0 0 1 14 0" />
+  </Icon>
+);
+
+export const HomeIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 10.5 12 4l8 6.5" />
+    <path d="M6 9v11h12V9" />
+    <path d="M10 20v-5h4v5" />
+  </Icon>
+);
+
+export const BuildingIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 20V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V20" />
+    <path d="M15 9.5h3.5A1.5 1.5 0 0 1 20 11v9" />
+    <path d="M3 20h18M8 8h3M8 11.5h3M8 15h3" />
+  </Icon>
+);
+
+export const HardHatIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 17v-2a8 8 0 0 1 16 0v2" />
+    <path d="M10 7.5V10M14 7.5V10" />
+    <path d="M3 17h18v2H3z" />
+  </Icon>
+);
+
 export const serviceIcons = {
   ledger: LedgerIcon,
   receipt: ReceiptIcon,

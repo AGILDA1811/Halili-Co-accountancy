@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { company, openingHours, publicPhone } from "@/lib/site";
 
 const explore = [
+  { href: "/#who", label: "Who we help" },
   { href: "/#services", label: "Services" },
   { href: "/#software", label: "Xero & QuickBooks" },
   { href: "/#how", label: "How we work" },

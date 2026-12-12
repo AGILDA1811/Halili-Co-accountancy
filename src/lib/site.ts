@@ -44,10 +44,10 @@ export function canonicalSiteUrl(): string {
 }
 
 export const nav = [
+  { href: "/#who", label: "Who we help" },
   { href: "/#services", label: "Services" },
   { href: "/#software", label: "Xero & QuickBooks" },
   { href: "/#how", label: "How we work" },
-  { href: "/#print", label: "Print & stationery" },
   { href: "/#about", label: "About" },
 ] as const;
 
@@ -93,6 +93,33 @@ export const services = [
     title: "Self Assessment & tax",
     description:
       "Personal tax returns for the self-employed, landlords and company directors, with HMRC registration and correspondence handled for you.",
+  },
+] as const;
+
+export const audiences = [
+  {
+    icon: "user",
+    title: "Sole traders",
+    body: "Self Assessment, bookkeeping and MTD for Income Tax, sorted without the jargon.",
+    tags: ["Self Assessment", "MTD", "Bookkeeping"],
+  },
+  {
+    icon: "home",
+    title: "Landlords",
+    body: "Rental income, allowable expenses and quarterly MTD updates, all kept in order.",
+    tags: ["Rental accounts", "MTD", "Tax returns"],
+  },
+  {
+    icon: "building",
+    title: "Limited companies",
+    body: "Year-end accounts, corporation tax, VAT and payroll for directors who want to focus on growth.",
+    tags: ["Year-end", "VAT", "Payroll"],
+  },
+  {
+    icon: "hardhat",
+    title: "Contractors & CIS",
+    body: "Monthly CIS returns, subcontractor statements and payroll for the construction trade.",
+    tags: ["CIS returns", "Payroll", "VAT"],
   },
 ] as const;
 

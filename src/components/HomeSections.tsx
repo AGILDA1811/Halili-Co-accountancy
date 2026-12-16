@@ -47,9 +47,10 @@ export function Hero() {
             matters.
           </h1>
           <p className="intro intro-3 mt-7 max-w-xl text-[18px] leading-relaxed font-light text-muted">
-            Friendly, fixed-fee accountants for sole traders, landlords and small limited
-            companies. We handle your bookkeeping, VAT, payroll and tax, explain it in
-            plain English and file it on time with HMRC and Companies House.
+            We are a cloud-based accounting firm that makes life easier for small
+            businesses. We know new systems can feel overwhelming, so we guide you through
+            each step. Together, we&apos;ll help your business run smoothly and grow with
+            confidence.
           </p>
           <div className="intro intro-4 mt-10 flex flex-wrap gap-3.5">
             <Link href="/book" className="btn btn-primary">

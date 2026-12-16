@@ -145,8 +145,6 @@ function HeroVisual() {
         <p className="mt-1 font-serif text-2xl leading-none">31 January</p>
         <p className="mt-1.5 text-[12px] text-paper/70">Reminder sent ✓</p>
       </div>
-
-      <div className="absolute -inset-8 -z-0 rounded-[3rem] bg-gradient-to-br from-peach/70 via-transparent to-blush/30 blur-2xl" />
     </div>
   );
 }
@@ -259,7 +257,7 @@ export function Statement() {
               data-reveal={String(index + 1)}
               className="bg-night-soft/90 p-8 md:p-10"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-blush/40 text-blush">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-blush text-blush">
                 <CheckIcon size={18} />
               </span>
               <h3 className="mt-6 text-[19px] font-medium">{item.title}</h3>
@@ -492,7 +490,7 @@ export function HowWeWork() {
 function PrintVisual() {
   return (
     <div
-      className="relative flex min-h-[26rem] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-peach via-sand to-blush/50"
+      className="relative flex min-h-[26rem] items-center justify-center overflow-hidden rounded-[2rem] bg-peach"
       aria-hidden="true"
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgb(255_255_255/0.7),transparent_45%)]" />

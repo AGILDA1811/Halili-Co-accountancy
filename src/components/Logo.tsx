@@ -4,9 +4,9 @@ type LogoMarkProps = {
 };
 
 export function LogoMark({ className, variant = "ink" }: LogoMarkProps) {
-  // Brand sheet: charcoal + rose gold on light, white + light rose when reversed.
+  // Brand colours: charcoal (white when reversed) + rose gold.
   const ink = variant === "light" ? "#FFFFFF" : "#3C3C3C";
-  const clay = variant === "light" ? "#E0BFB1" : "#A8735F";
+  const clay = "#A8735F";
 
   return (
     <svg viewBox="0 0 90 124" className={className} aria-hidden="true">

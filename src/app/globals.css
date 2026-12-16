@@ -5,26 +5,26 @@
   --font-serif: var(--font-cardo), Palatino, "Palatino Linotype", serif;
   /* Brand palette (Halili & Co. brand sheet): Charcoal #3C3C3C, Rose Gold #A8735F,
      Light Rose #E0BFB1, White. Supporting neutrals are tuned to sit with them. */
-  --color-paper: #f7f5f2;
-  --color-cream: #fcfbf9;
+  --color-paper: #f6f4f1;
+  --color-cream: #ffffff;
   --color-ink: #3c3c3c;
   --color-night: #3c3c3c;
   --color-night-soft: #3c3c3c;
   --color-clay: #a8735f;
   --color-clay-deep: #a8735f;
-  --color-blush: #e0bfb1;
-  --color-peach: #f5e9e3;
-  --color-line: #e7e1dc;
+  --color-blush: #a8735f;
+  --color-peach: #efedea;
+  --color-line: #e6e3df;
   --color-muted: #4d4b49;
   --color-stone: #5c5957;
   --color-label: #6a6663;
-  --color-sand: #f1ece8;
+  --color-sand: #efedea;
   --color-chip: #8a847f;
-  --color-rule: #c4b8b0;
-  --color-sage: #3f7a58;
-  --color-sage-soft: #e3efe6;
+  --color-rule: #c9c4bf;
+  --color-sage: #a8735f;
+  --color-sage-soft: #efedea;
   --color-amber: #a8735f;
-  --color-amber-soft: #f7e6e4;
+  --color-amber-soft: #efedea;
 
   --animate-float: hc-float 7s ease-in-out infinite;
   --animate-float-slow: hc-float 9s ease-in-out -3s infinite;
@@ -47,8 +47,8 @@ body {
 }
 
 ::selection {
-  background: #e0bfb1;
-  color: var(--color-ink);
+  background: #a8735f;
+  color: #fff;
 }
 
 :focus {
@@ -129,7 +129,7 @@ body {
   }
 
   .text-gradient-light {
-    color: #e0bfb1;
+    color: #a8735f;
   }
 
   /* ---------- Buttons ---------- */
@@ -268,8 +268,6 @@ body {
     z-index: -1;
     overflow: hidden;
     background:
-      radial-gradient(60rem 30rem at 85% -10%, rgb(224 191 177 / 0.35), transparent 60%),
-      radial-gradient(40rem 26rem at -10% 30%, rgb(245 233 227 / 0.8), transparent 60%),
       linear-gradient(180deg, #fbf9f7 0%, var(--color-paper) 100%);
   }
 
@@ -453,7 +451,7 @@ body {
   }
 
   .bar-muted {
-    background: linear-gradient(180deg, #efe9e5 0%, #e2d9d3 100%);
+    background: #e6e3df;
   }
 
   /* Metallic rose-gold text with a slow light sweep. */
@@ -644,7 +642,7 @@ body {
 
   .field [aria-invalid="true"] {
     border-color: var(--color-clay-deep);
-    background: #fcf5f2;
+    background: #f6f4f1;
   }
 
   .field textarea {
@@ -694,12 +692,12 @@ body {
   .paper-line {
     height: 6px;
     border-radius: 99px;
-    background: #eee8e3;
+    background: #eeebe8;
   }
 
   .portrait-frame {
     background:
-      radial-gradient(circle at 30% 20%, rgb(224 191 177 / 0.45), transparent 55%),
+      radial-gradient(circle at 30% 20%, rgb(168 115 95 / 0.25), transparent 55%),
       radial-gradient(circle at 80% 90%, rgb(168 115 95 / 0.35), transparent 55%),
       #3c3c3c;
   }

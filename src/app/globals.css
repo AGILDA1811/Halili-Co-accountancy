@@ -11,7 +11,7 @@
   --color-night: #2f2f2f;
   --color-night-soft: #3c3c3c;
   --color-clay: #a8735f;
-  --color-clay-deep: #8a5a47;
+  --color-clay-deep: #925457;
   --color-blush: #e0bfb1;
   --color-peach: #f5e9e3;
   --color-line: #e7e1dc;
@@ -23,8 +23,8 @@
   --color-rule: #c4b8b0;
   --color-sage: #3f7a58;
   --color-sage-soft: #e3efe6;
-  --color-amber: #9a6a1f;
-  --color-amber-soft: #f6ead3;
+  --color-amber: #925457;
+  --color-amber-soft: #f7e6e4;
 
   --animate-float: hc-float 7s ease-in-out infinite;
   --animate-float-slow: hc-float 9s ease-in-out -3s infinite;
@@ -127,9 +127,9 @@ body {
   .text-gradient {
     background: linear-gradient(
       100deg,
-      #8a5a47 0%,
+      #925457 0%,
       #a8735f 40%,
-      #c99583 70%,
+      #d2a19c 70%,
       #a8735f 100%
     );
     -webkit-background-clip: text;
@@ -142,7 +142,7 @@ body {
       100deg,
       #e0bfb1 0%,
       #f3e1d9 45%,
-      #d2a593 75%,
+      #dbb0a9 75%,
       #e0bfb1 100%
     );
     -webkit-background-clip: text;
@@ -187,8 +187,8 @@ body {
   .btn-accent {
     overflow: hidden;
     isolation: isolate;
-    border: 1px solid #9a6753;
-    background: linear-gradient(135deg, #b98370 0%, #a8735f 45%, #8f5e4b 100%);
+    border: 1px solid #9e6264;
+    background: linear-gradient(135deg, #c08a86 0%, #a8735f 45%, #965a5c 100%);
     color: #fff;
     box-shadow:
       0 1px 0 rgb(255 255 255 / 0.25) inset,
@@ -365,7 +365,7 @@ body {
     position: absolute;
     inset: 0 0 auto;
     height: 3px;
-    background: linear-gradient(90deg, #8a5a47, #a8735f, #e0bfb1);
+    background: linear-gradient(90deg, #925457, #a8735f, #e0bfb1);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -478,11 +478,11 @@ body {
   .text-shine {
     background: linear-gradient(
       100deg,
-      #8a5a47 0%,
+      #925457 0%,
       #a8735f 30%,
       #e0bfb1 50%,
       #a8735f 70%,
-      #8a5a47 100%
+      #925457 100%
     );
     background-size: 250% 100%;
     -webkit-background-clip: text;

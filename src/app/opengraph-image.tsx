@@ -19,7 +19,7 @@ export default function OpenGraphImage() {
           color: "#3C3C3C",
         }}
       >
-        <div style={{ fontSize: 24, letterSpacing: 6, color: "#8A5A47" }}>
+        <div style={{ fontSize: 24, letterSpacing: 6, color: "#925457" }}>
           ACCOUNTANTS IN BEDFORD
         </div>
         <div style={{ fontSize: 84, marginTop: 24, lineHeight: 1 }}>Clear numbers.</div>

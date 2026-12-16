@@ -19,7 +19,7 @@ export default async function BookPage() {
   const formReady = contactFormReady();
 
   return (
-    <main id="main" className="bg-night px-4 py-14 md:py-20">
+    <main id="main" className="bg-night px-4 py-10 md:py-14">
       <div className="mx-auto w-full max-w-[460px] overflow-hidden rounded-lg shadow-[0_30px_70px_-30px_rgb(0_0_0/0.6)]">
         <div className="flex justify-center bg-night px-6 py-7 text-paper">
           <Logo variant="light" />

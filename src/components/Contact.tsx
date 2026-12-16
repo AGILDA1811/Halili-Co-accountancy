@@ -37,7 +37,7 @@ export function Contact() {
   const phone = publicPhone();
 
   return (
-    <section id="contact" className="scroll-mt-24 pb-24 md:pb-32">
+    <section id="contact" className="scroll-mt-24 pb-16 md:pb-20 lg:pb-24">
       <div className="page">
         <div className="grid overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_40px_90px_-50px_rgb(60_40_30/0.5)] lg:grid-cols-[0.85fr_1.15fr]">
           <div
@@ -48,7 +48,7 @@ export function Contact() {
             <h2 className="display text-[46px] md:text-[64px]">
               Let&apos;s talk <span className="text-gradient-light italic">numbers.</span>
             </h2>
-            <p className="mt-6 mb-12 max-w-md text-[16.5px] leading-relaxed font-light text-paper/75">
+            <p className="mt-5 mb-10 max-w-md text-[16.5px] leading-relaxed font-light text-paper/75">
               Tell us a little about your business and we&apos;ll come back with next
               steps.
             </p>

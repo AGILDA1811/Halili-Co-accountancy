@@ -21,7 +21,7 @@ export function Footer() {
   return (
     <footer className="dark-glow bg-night text-paper">
       <div className="page">
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.15fr]">
+        <div className="grid gap-10 py-12 md:grid-cols-2 md:py-14 lg:grid-cols-[1.3fr_1fr_1fr_1.15fr]">
           <div className="flex max-w-sm flex-col gap-6">
             <Logo variant="light" />
             <p className="text-[15.5px] leading-relaxed font-light text-paper/70">

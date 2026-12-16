@@ -32,7 +32,7 @@ export function Hero() {
   return (
     <section id="top" className="relative isolate -mt-[84px] overflow-x-clip pt-[84px]">
       <div className="hero-bg" />
-      <div className="page pt-14 pb-24 md:pt-20 lg:pt-24 lg:pb-32">
+      <div className="page pt-10 pb-16 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
         <div className="max-w-4xl">
           <p className="intro inline-flex items-center gap-2.5 rounded-full border border-line bg-white/70 py-1.5 pr-4 pl-2 text-[13px] text-muted backdrop-blur">
             <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium tracking-[0.12em] text-paper">
@@ -40,7 +40,7 @@ export function Hero() {
             </span>
             Accountants in Bedford · Serving clients across the UK
           </p>
-          <h1 className="display intro intro-2 mt-8 text-[40px] sm:text-[56px] lg:text-[72px] lg:leading-[1.04]">
+          <h1 className="display intro intro-2 mt-6 text-[40px] sm:text-[56px] lg:text-[72px] lg:leading-[1.04]">
             We make day-to-day accounting{" "}
             <span className="text-shine italic">a breeze</span> so you can focus on what
             matters.
@@ -51,7 +51,7 @@ export function Hero() {
             through each step. Together, we&apos;ll help your business run smoothly and
             grow with confidence.
           </p>
-          <div className="intro intro-4 mt-10 flex flex-wrap gap-3.5">
+          <div className="intro intro-4 mt-8 flex flex-wrap gap-3.5">
             <Link href="/book" className="btn btn-primary">
               Book a free consultation
               <ArrowRightIcon size={17} />
@@ -60,7 +60,7 @@ export function Hero() {
               See our services
             </Link>
           </div>
-          <ul className="intro intro-4 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[14px] text-muted">
+          <ul className="intro intro-4 mt-7 flex flex-wrap gap-x-7 gap-y-3 text-[14px] text-muted">
             {["Free first consultation", "Fixed-fee quotes"].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-peach text-clay-deep">
@@ -95,7 +95,7 @@ function MarqueeItems({ copy = false }: { copy?: boolean }) {
 
 export function Marquee() {
   return (
-    <div className="border-y border-line bg-cream py-6" aria-hidden="true">
+    <div className="border-y border-line bg-cream py-5" aria-hidden="true">
       <div className="marquee-mask overflow-hidden">
         <div className="hc-track font-serif text-[26px] whitespace-nowrap text-stone italic">
           <MarqueeItems />
@@ -119,8 +119,8 @@ const audienceIcons = {
 
 export function WhoWeHelp() {
   return (
-    <section id="who" className="page scroll-mt-24 pt-24 md:pt-32">
-      <div className="mb-14 max-w-3xl" data-reveal>
+    <section id="who" className="page scroll-mt-24 pt-16 md:pt-20 lg:pt-24">
+      <div className="mb-10 max-w-3xl md:mb-12" data-reveal>
         <p className="eyebrow">Who we help</p>
         <h2 className="display text-[44px] md:text-[64px]">
           Find the help that <span className="text-gradient italic">fits you.</span>
@@ -180,8 +180,11 @@ export function WhoWeHelp() {
 
 export function Services() {
   return (
-    <section id="services" className="page scroll-mt-24 py-24 md:py-32">
-      <div className="mb-12" data-reveal>
+    <section
+      id="services"
+      className="page scroll-mt-24 pt-14 pb-16 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
+    >
+      <div className="mb-6" data-reveal>
         <p className="eyebrow">What we do</p>
         <h2 className="sr-only">Our services</h2>
       </div>
@@ -192,7 +195,7 @@ export function Services() {
             <article
               key={service.number}
               data-reveal={String((index % 3) + 1)}
-              className="card service-card flex flex-col p-8 md:p-9"
+              className="card service-card flex flex-col p-7 md:p-8"
             >
               <div className="flex items-start justify-between">
                 <span className="icon-tile">
@@ -202,7 +205,7 @@ export function Services() {
                   {service.number}
                 </span>
               </div>
-              <h3 className="mt-8 font-serif text-[28px] leading-tight font-medium">
+              <h3 className="mt-6 font-serif text-[28px] leading-tight font-medium">
                 {service.title}
               </h3>
               <p className="mt-3 flex-1 text-[15.5px] leading-relaxed font-light text-muted">
@@ -232,8 +235,11 @@ const softwareMarks = ["X", "QB"];
 export function Software() {
   return (
     <section id="software" className="scroll-mt-24 bg-sand/70">
-      <div className="page py-24 md:py-32">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-8" data-reveal>
+      <div className="page py-16 md:py-20 lg:py-24">
+        <div
+          className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12"
+          data-reveal
+        >
           <div>
             <p className="eyebrow">Software we work with</p>
             <h2 className="display text-[44px] md:text-[68px]">
@@ -254,7 +260,7 @@ export function Software() {
               className="card service-card relative flex flex-col gap-6 bg-white p-8 md:p-11"
             >
               <div className="flex items-center gap-5">
-                <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-ink to-night font-serif text-2xl font-bold text-blush shadow-lg">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-ink to-night font-serif text-2xl font-bold text-blush shadow-lg">
                   {softwareMarks[index]}
                 </span>
                 <h3 className="text-[40px] font-medium tracking-tight">{product.name}</h3>
@@ -319,13 +325,13 @@ function PrintVisual() {
 export function PrintSection() {
   return (
     <section id="print" className="scroll-mt-24 bg-cream">
-      <div className="page grid items-center gap-14 py-24 md:py-32 lg:grid-cols-2">
+      <div className="page grid items-center gap-10 py-16 md:py-20 lg:py-24 lg:grid-cols-2 lg:gap-14">
         <div data-reveal>
           <p className="eyebrow">Also in store</p>
           <h2 className="display mb-6 text-[44px] md:text-[64px]">
             Printing &amp; <span className="text-gradient italic">stationery.</span>
           </h2>
-          <p className="mb-9 max-w-xl text-[17px] leading-relaxed font-light text-muted">
+          <p className="mb-7 max-w-xl text-[17px] leading-relaxed font-light text-muted">
             Pop into our Mill Street shop for everyday printing, copying and scanning,
             business stationery and school supplies — while you drop off your receipts.
           </p>
@@ -352,11 +358,11 @@ export function PrintSection() {
 export function About() {
   return (
     <section id="about" className="dark-glow scroll-mt-24 bg-night text-paper">
-      <div className="page py-24 md:py-32">
+      <div className="page py-16 md:py-20 lg:py-24">
         <div data-reveal className="mx-auto max-w-3xl">
           <p className="eyebrow eyebrow-light">Behind the practice</p>
           <h2 className="display text-[48px] md:text-[64px]">Marsela Halili</h2>
-          <ul className="mt-5 mb-9 flex flex-wrap gap-2">
+          <ul className="mt-5 mb-7 flex flex-wrap gap-2">
             {["Founder & Director", "MBA", "AATQB"].map((item) => (
               <li key={item} className="chip chip-dark">
                 {item}
@@ -373,7 +379,7 @@ export function About() {
             experience working with sole traders and small businesses in construction,
             beauty, hospitality and more.
           </p>
-          <p className="mb-9 text-[17px] leading-[1.75] font-light text-paper/80">
+          <p className="mb-8 text-[17px] leading-[1.75] font-light text-paper/80">
             She started the firm because business owners deserve someone who does things
             properly and helps them grow along the way. Choose only the services you need,
             work alongside Marsela, or hand everything over and focus on running your
@@ -395,12 +401,12 @@ export function About() {
 
 export function Faq() {
   return (
-    <section id="faq" className="page scroll-mt-24 py-24 md:py-32">
-      <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-        <div data-reveal>
+    <section id="faq" className="page scroll-mt-24 py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-8 md:mb-10" data-reveal>
           <h2 className="display text-[44px] md:text-[60px]">
             FAQ{" "}
-            <span className="mt-2 block text-[24px] text-muted md:text-[30px]">
+            <span className="mt-1 block text-[22px] text-muted md:text-[28px]">
               (Frequently asked questions)
             </span>
           </h2>

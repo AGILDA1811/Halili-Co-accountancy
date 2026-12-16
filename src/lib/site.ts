@@ -47,7 +47,6 @@ export const nav = [
   { href: "/#who", label: "Who we help" },
   { href: "/#services", label: "Services" },
   { href: "/#software", label: "Xero & QuickBooks" },
-  { href: "/#how", label: "How we work" },
   { href: "/#about", label: "About" },
 ] as const;
 
@@ -150,29 +149,6 @@ export const software = [
     name: "QuickBooks",
     body: "Popular with sole traders, landlords and growing businesses. We keep your QuickBooks records tidy and ready for MTD for Income Tax, VAT and year end.",
     tags: ["Set-up & migration", "Receipt capture", "MTD for Income Tax", "Training"],
-  },
-] as const;
-
-export const steps = [
-  {
-    numeral: "i.",
-    title: "Free consultation",
-    body: "In person at Mill Street, by phone or video. We learn how your business runs.",
-  },
-  {
-    numeral: "ii.",
-    title: "Fixed-fee quote",
-    body: "A clear monthly or annual price in writing. No hourly billing, no hidden extras.",
-  },
-  {
-    numeral: "iii.",
-    title: "Easy onboarding",
-    body: "We handle the switch from your old accountant and set up your software.",
-  },
-  {
-    numeral: "iv.",
-    title: "Deadlines handled",
-    body: "We track every HMRC and Companies House date and remind you well ahead.",
   },
 ] as const;
 

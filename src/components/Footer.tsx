@@ -8,7 +8,6 @@ const explore = [
   { href: "/#who", label: "Who we help" },
   { href: "/#services", label: "Services" },
   { href: "/#software", label: "Xero & QuickBooks" },
-  { href: "/#how", label: "How we work" },
   { href: "/#print", label: "Print & stationery" },
   { href: "/#about", label: "About" },
   { href: "/#faq", label: "FAQ" },

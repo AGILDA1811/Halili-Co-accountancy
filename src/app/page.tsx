@@ -6,7 +6,6 @@ import {
   About,
   Faq,
   Hero,
-  HowWeWork,
   Marquee,
   PrintSection,
   Services,
@@ -34,7 +33,6 @@ export default async function HomePage() {
       <WhoWeHelp />
       <Services />
       <Software />
-      <HowWeWork />
       <PrintSection />
       <About />
       <Faq />

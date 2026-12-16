@@ -22,7 +22,6 @@ import {
   printTags,
   services,
   software,
-  steps,
 } from "@/lib/site";
 
 /* ------------------------------------------------------------------ */
@@ -275,37 +274,6 @@ export function Software() {
           ))}
         </div>
       </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* How we work                                                         */
-/* ------------------------------------------------------------------ */
-
-export function HowWeWork() {
-  return (
-    <section id="how" className="page scroll-mt-24 py-24 md:py-32">
-      <div className="mb-16 text-center" data-reveal>
-        <p className="eyebrow">How we work</p>
-        <h2 className="display text-[44px] md:text-[68px]">
-          Simple from the <span className="text-gradient italic">first call.</span>
-        </h2>
-      </div>
-      <ol className="relative grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-4">
-        <span className="steps-line hidden lg:block" aria-hidden="true" />
-        {steps.map((step, index) => (
-          <li key={step.numeral} data-reveal={String(index + 1)} className="relative">
-            <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-line bg-white font-serif text-[26px] text-clay italic shadow-[0_10px_24px_-14px_rgb(60_40_30/0.4)]">
-              {step.numeral}
-            </span>
-            <h3 className="mt-7 text-[20px] font-medium">{step.title}</h3>
-            <p className="mt-2.5 max-w-xs text-[15px] leading-relaxed font-light text-muted">
-              {step.body}
-            </p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }

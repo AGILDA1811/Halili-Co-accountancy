@@ -13,3 +13,6 @@ blob-report
 .vercel
 npm-debug.log*
 .DS_Store
+
+# Private documents kept in the project root
+/*.pdf

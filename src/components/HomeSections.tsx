@@ -398,16 +398,7 @@ export function Faq() {
     <section id="faq" className="page scroll-mt-24 py-24 md:py-32">
       <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <div data-reveal>
-          <p className="eyebrow">Questions</p>
-          <h2 className="display text-[44px] md:text-[60px]">
-            Good to <span className="text-gradient italic">know.</span>
-          </h2>
-          <p className="mt-6 max-w-sm text-[17px] leading-relaxed font-light text-muted">
-            Something else on your mind? Send us a note.
-          </p>
-          <Link href="/book" className="btn btn-secondary mt-8">
-            Ask a question
-          </Link>
+          <h2 className="display text-[44px] md:text-[60px]">FAQ</h2>
         </div>
         <div className="flex flex-col gap-3" data-reveal="2">
           {faqs.map((faq) => (

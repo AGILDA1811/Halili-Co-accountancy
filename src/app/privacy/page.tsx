@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       </p>
       <h2>What we collect</h2>
       <ul>
-        <li>Identity and contact details you type into the enquiry form: name, email, phone, the service you need, and what you tell us about your business.</li>
+        <li>Identity and contact details you type into the enquiry form: name, email, business name, your answers about your business and current accountant, what you need help with, anything else you tell us, and whether you asked to receive tax tips and updates.</li>
         <li>A security check from Cloudflare Turnstile, used to block automated submissions.</li>
         <li>Technical data needed to run the site: a short-lived security cookie, your cookie choice, and, if you use rate limiting in production, an IP address kept only for the length of the rate-limit window.</li>
         <li>If you accept analytics, a cookieless page-view measurement via Plausible. That script is not loaded before you accept.</li>

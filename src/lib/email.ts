@@ -8,6 +8,11 @@ export class EmailDeliveryError extends Error {
   }
 }
 
+/** True when Resend has everything it needs to deliver an enquiry. */
+export function emailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY?.trim() && safeFrom() && practiceInbox());
+}
+
 function safeFrom(): string | null {
   const from = process.env.EMAIL_FROM?.trim();
   if (!from || /[\r\n]/.test(from) || from.length > 200) {

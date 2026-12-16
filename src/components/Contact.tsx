@@ -2,8 +2,15 @@ import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
 import { ContactForm } from "@/components/ContactForm";
-import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from "@/components/icons";
-import { company, publicOpeningHours, publicPhone } from "@/lib/site";
+import {
+  ArrowRightIcon,
+  ClockIcon,
+  MailIcon,
+  PhoneIcon,
+  PinIcon,
+} from "@/components/icons";
+import { contactFormReady } from "@/lib/form-ready";
+import { company, openingHours, publicPhone } from "@/lib/site";
 
 function InfoRow({
   icon,
@@ -30,7 +37,7 @@ function InfoRow({
 export async function Contact() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const phone = publicPhone();
-  const hours = publicOpeningHours();
+  const formReady = contactFormReady();
 
   return (
     <section id="contact" className="scroll-mt-24 pb-24 md:pb-32">
@@ -54,22 +61,29 @@ export async function Contact() {
                   {company.email}
                 </a>
               </InfoRow>
-              <InfoRow icon={<PhoneIcon size={19} />} label="PHONE">
-                {phone ? (
+              {phone ? (
+                <InfoRow icon={<PhoneIcon size={19} />} label="PHONE">
                   <a className="link-underline" href={`tel:${phone.replace(/\s/g, "")}`}>
                     {phone}
                   </a>
-                ) : (
-                  <p>To be confirmed</p>
-                )}
-              </InfoRow>
+                </InfoRow>
+              ) : null}
               <InfoRow icon={<PinIcon size={19} />} label="VISIT">
                 <p>
                   {company.street}, {company.locality} {company.postcode}
                 </p>
               </InfoRow>
               <InfoRow icon={<ClockIcon size={19} />} label="HOURS">
-                <p>{hours || "Opening hours to be confirmed"}</p>
+                <dl className="grid grid-cols-[auto_auto] gap-x-6 gap-y-1">
+                  {openingHours.map((slot) => (
+                    <div key={slot.label} className="contents">
+                      <dt className="text-paper/70">{slot.label}</dt>
+                      <dd>
+                        {slot.opens} – {slot.closes}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </InfoRow>
             </div>
           </div>
@@ -80,16 +94,38 @@ export async function Contact() {
             <p className="mt-2 mb-8 text-[15px] font-light text-muted">
               No obligation. A clear fixed-fee quote follows.
             </p>
-            <noscript>
-              <p className="mb-4 text-base leading-relaxed">
-                This form needs JavaScript. Email{" "}
-                <a className="underline" href={`mailto:${company.email}`}>
-                  {company.email}
+            {formReady ? (
+              <>
+                <noscript>
+                  <p className="mb-4 text-base leading-relaxed">
+                    This form needs JavaScript. Email{" "}
+                    <a className="underline" href={`mailto:${company.email}`}>
+                      {company.email}
+                    </a>
+                    .
+                  </p>
+                </noscript>
+                <ContactForm nonce={nonce} />
+              </>
+            ) : (
+              <div className="rounded-2xl border border-line bg-cream px-7 py-9 md:px-9">
+                <p className="text-[16.5px] leading-relaxed font-light text-muted">
+                  Email us a few lines about your business — who you are, what you need
+                  help with and the best way to reach you. We reply within one working
+                  day.
+                </p>
+                <a
+                  className="btn btn-primary mt-7"
+                  href={`mailto:${company.email}?subject=${encodeURIComponent("Free consultation enquiry")}`}
+                >
+                  Email {company.email}
+                  <ArrowRightIcon size={17} />
                 </a>
-                .
-              </p>
-            </noscript>
-            <ContactForm nonce={nonce} />
+                <p className="mt-6 text-[14px] font-light text-label">
+                  Or call in at {company.street}, {company.locality} during opening hours.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

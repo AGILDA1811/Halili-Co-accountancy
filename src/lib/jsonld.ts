@@ -1,4 +1,10 @@
-import { canonicalSiteUrl, company, publicPhone, services } from "@/lib/site";
+import {
+  canonicalSiteUrl,
+  company,
+  openingHours,
+  publicPhone,
+  services,
+} from "@/lib/site";
 
 export function accountingJsonLd(): Record<string, unknown> {
   const url = canonicalSiteUrl();
@@ -22,6 +28,12 @@ export function accountingJsonLd(): Record<string, unknown> {
       postalCode: company.postcode,
       addressCountry: "GB",
     },
+    openingHoursSpecification: openingHours.map((slot) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: slot.days.map((day) => `https://schema.org/${day}`),
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
     areaServed: [
       { "@type": "City", name: "Bedford" },
       { "@type": "Country", name: "United Kingdom" },

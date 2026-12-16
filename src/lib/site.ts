@@ -22,9 +22,16 @@ export function publicPhone(): string {
   return /^[0-9+().\s-]{7,30}$/.test(raw) ? raw : "";
 }
 
-export function publicOpeningHours(): string {
-  return publicText("NEXT_PUBLIC_OPENING_HOURS", 120);
-}
+export const openingHours = [
+  {
+    label: "Monday – Friday",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "17:30",
+  },
+  { label: "Saturday", days: ["Saturday"], opens: "09:00", closes: "17:00" },
+  { label: "Sunday", days: ["Sunday"], opens: "10:00", closes: "15:00" },
+] as const;
 
 export function canonicalSiteUrl(): string {
   const raw =

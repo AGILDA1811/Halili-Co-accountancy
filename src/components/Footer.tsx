@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { ArrowRightIcon } from "@/components/icons";
 import { Logo } from "@/components/Logo";
-import { company, publicPhone } from "@/lib/site";
+import { company, openingHours, publicPhone } from "@/lib/site";
 
 const explore = [
   { href: "/#services", label: "Services" },
@@ -33,7 +33,7 @@ export function Footer() {
           </Link>
         </div>
 
-        <div className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.15fr]">
           <div className="flex max-w-sm flex-col gap-6">
             <Logo variant="light" />
             <p className="text-[15.5px] leading-relaxed font-light text-paper/70">
@@ -74,6 +74,21 @@ export function Footer() {
                 {phone}
               </a>
             ) : null}
+          </div>
+          <div className="flex flex-col gap-3 text-[15px] leading-relaxed">
+            <p className="mb-2 text-[11px] tracking-[0.25em] text-paper/50">
+              OPENING HOURS
+            </p>
+            <dl className="grid grid-cols-[auto_auto] justify-start gap-x-6 gap-y-1.5">
+              {openingHours.map((slot) => (
+                <div key={slot.label} className="contents">
+                  <dt className="text-paper/60">{slot.label}</dt>
+                  <dd className="text-paper/85">
+                    {slot.opens} – {slot.closes}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
 

@@ -28,7 +28,7 @@ export function Footer() {
             Ready for <span className="text-gradient-light italic">calmer</span>{" "}
             deadlines?
           </h2>
-          <Link href="/#contact" className="btn btn-accent">
+          <Link href="/book" className="btn btn-accent">
             Book a free consultation
             <ArrowRightIcon size={17} />
           </Link>

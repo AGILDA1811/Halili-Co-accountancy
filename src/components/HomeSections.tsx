@@ -172,7 +172,7 @@ export function Hero() {
             plain English and file it on time with HMRC and Companies House.
           </p>
           <div className="intro intro-4 mt-10 flex flex-wrap gap-3.5">
-            <Link href="/#contact" className="btn btn-primary">
+            <Link href="/book" className="btn btn-primary">
               Book a free consultation
               <ArrowRightIcon size={17} />
             </Link>
@@ -302,7 +302,7 @@ export function WhoWeHelp() {
           return (
             <Link
               key={audience.title}
-              href="/#contact"
+              href="/book"
               data-reveal={String(index + 1)}
               className="audience-card group flex flex-col p-7"
             >
@@ -383,7 +383,7 @@ export function Services() {
                 {service.description}
               </p>
               <Link
-                href="/#contact"
+                href="/book"
                 className="mt-7 inline-flex items-center gap-2 text-[14px] font-medium text-clay-deep"
               >
                 <span className="link-underline">Ask about this</span>
@@ -579,7 +579,7 @@ export function About() {
             “Give small businesses in Bedford the same care and precision larger firms
             expect — at a fee that makes sense.”
           </blockquote>
-          <Link href="/#contact" className="btn btn-accent">
+          <Link href="/book" className="btn btn-accent">
             Talk to Marsela
             <ArrowRightIcon size={17} />
           </Link>
@@ -606,7 +606,7 @@ export function Faq() {
             Something else on your mind? Send us a note and we&apos;ll reply within one
             working day.
           </p>
-          <Link href="/#contact" className="btn btn-secondary mt-8">
+          <Link href="/book" className="btn btn-secondary mt-8">
             Ask a question
           </Link>
         </div>

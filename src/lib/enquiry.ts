@@ -22,7 +22,6 @@ export const enquirySchema = z.object({
   hasAccountant: z.enum(accountantOptions),
   helpWith: z.string().trim().min(2).max(1000),
   message: z.string().trim().max(2000),
-  updatesOptIn: z.boolean(),
   company_website: z.string().optional(),
   csrfToken: z.string().trim().min(32).max(200),
   turnstileToken: z.string().max(2048).optional(),
@@ -39,7 +38,6 @@ export const fieldMessages: Record<string, string> = {
   hasAccountant: "Choose an answer.",
   helpWith: "Tell us briefly what you need help with.",
   message: "Keep this to 2,000 characters or fewer.",
-  updatesOptIn: "Check this field and try again.",
   csrfToken: "Refresh the page and try again.",
   turnstileToken: "Confirm you are not a robot and try again.",
 };

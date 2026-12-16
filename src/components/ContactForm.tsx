@@ -23,7 +23,6 @@ type FormState = {
   hasAccountant: (typeof accountantOptions)[number] | "";
   helpWith: string;
   message: string;
-  updatesOptIn: boolean;
   company_website: string;
 };
 
@@ -36,7 +35,6 @@ const emptyForm: FormState = {
   hasAccountant: "",
   helpWith: "",
   message: "",
-  updatesOptIn: false,
   company_website: "",
 };
 
@@ -416,19 +414,6 @@ export function ContactForm({ nonce }: { nonce?: string }) {
           onChange={(event) => update("message", event.target.value)}
         />
         <ErrorText id={`${baseId}-message-error`} text={errors.message} />
-      </label>
-      <label className="flex items-start gap-3 text-[14px] leading-relaxed text-muted">
-        <input
-          type="checkbox"
-          name="updatesOptIn"
-          className="mt-1 h-4 w-4 shrink-0 accent-clay"
-          checked={form.updatesOptIn}
-          onChange={(event) => update("updatesOptIn", event.target.checked)}
-        />
-        <span>
-          Yes please, I&apos;d also like helpful tax tips, deadline reminders and business
-          updates from Halili &amp; Co. You can unsubscribe at any time.
-        </span>
       </label>
       {siteKey ? (
         <div>

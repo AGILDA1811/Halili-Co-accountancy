@@ -55,7 +55,7 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="/#contact"
+            href="/book"
             className="btn btn-primary ml-2 min-h-[44px] px-5 text-[14px]"
           >
             Get in touch
@@ -101,7 +101,7 @@ export function Header() {
               </Link>
             ))}
             <Link
-              href="/#contact"
+              href="/book"
               className="btn btn-primary mt-5 self-start"
               onClick={close}
             >

@@ -45,7 +45,6 @@ export async function sendEnquiryEmails(
     | "hasAccountant"
     | "helpWith"
     | "message"
-    | "updatesOptIn"
   >,
 ): Promise<{ delivered: true }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -75,7 +74,6 @@ export async function sendEnquiryEmails(
       `What best describes them: ${enquiry.businessType}`,
       `Limited company registered: ${enquiry.companyRegistered}`,
       `Already has an accountant: ${enquiry.hasAccountant}`,
-      `Wants tax tips and updates: ${enquiry.updatesOptIn ? "Yes please" : "No"}`,
       "",
       "Looking for help with:",
       enquiry.helpWith,

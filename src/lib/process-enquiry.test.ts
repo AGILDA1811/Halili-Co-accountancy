@@ -14,7 +14,6 @@ const payload = {
   hasAccountant: "No",
   helpWith: "VAT returns.",
   message: "We sell prints.",
-  updatesOptIn: true,
   company_website: "",
   csrfToken: token,
   turnstileToken: "",

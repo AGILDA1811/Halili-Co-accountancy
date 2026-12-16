@@ -38,7 +38,7 @@ test("opens the mobile menu from the keyboard", async ({ page }) => {
 });
 
 test("submits a valid enquiry and blocks an invalid email", async ({ page }) => {
-  await page.goto("/#contact");
+  await page.goto("/book");
   await page.getByLabel("Name", { exact: true }).fill("Ada Lovelace");
   await page.getByLabel("Email").fill("not-an-email");
   await page.getByText("Sole trader", { exact: true }).click();

@@ -11,7 +11,6 @@ const valid = {
   hasAccountant: "In between",
   helpWith: "Year-end accounts and VAT.",
   message: "A small limited company.",
-  updatesOptIn: false,
   csrfToken: "a".repeat(43),
   turnstileToken: "token",
 };

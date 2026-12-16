@@ -5,9 +5,13 @@ import { enquirySchema } from "@/lib/enquiry";
 const valid = {
   name: "Ada Lovelace",
   email: "ada@example.co.uk",
-  phone: "01234 567890",
-  service: "Bookkeeping",
+  businessName: "Analytical Engines Ltd",
+  businessType: "Limited company",
+  companyRegistered: "Yes",
+  hasAccountant: "In between",
+  helpWith: "Year-end accounts and VAT.",
   message: "A small limited company.",
+  updatesOptIn: false,
   csrfToken: "a".repeat(43),
   turnstileToken: "token",
 };
@@ -17,16 +21,30 @@ describe("enquirySchema", () => {
     expect(enquirySchema.safeParse(valid).success).toBe(true);
   });
 
-  it("rejects an injected email and an unknown service", () => {
+  it("rejects an injected email", () => {
     const result = enquirySchema.safeParse({
       ...valid,
       email: "ada@example.co.uk\r\nBcc: bad@example.com",
-      service: "Something else",
     });
     expect(result.success).toBe(false);
   });
 
-  it("allows a blank phone and message", () => {
-    expect(enquirySchema.safeParse({ ...valid, phone: "", message: "" }).success).toBe(true);
+  it("rejects an answer that is not one of the options", () => {
+    expect(
+      enquirySchema.safeParse({ ...valid, businessType: "Something else" }).success,
+    ).toBe(false);
+    expect(enquirySchema.safeParse({ ...valid, hasAccountant: "Maybe" }).success).toBe(
+      false,
+    );
+  });
+
+  it("requires what they need help with", () => {
+    expect(enquirySchema.safeParse({ ...valid, helpWith: "" }).success).toBe(false);
+  });
+
+  it("allows a blank business name and message", () => {
+    expect(
+      enquirySchema.safeParse({ ...valid, businessName: "", message: "" }).success,
+    ).toBe(true);
   });
 });

@@ -12,12 +12,18 @@ test.beforeEach(async ({ page }) => {
 
 test("shows the practice homepage and legal pages", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: /Clear numbers/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Six services. One office." })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Clear numbers/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Six services. One office." }),
+  ).toBeVisible();
   await expect(page.getByText("01")).toBeVisible();
   await expect(page.getByText("company no. 17587715")).toBeVisible();
   await page.getByRole("link", { name: "Privacy policy" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Privacy policy" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Privacy policy" }),
+  ).toBeVisible();
 });
 
 test("opens the mobile menu from the keyboard", async ({ page }) => {
@@ -33,14 +39,23 @@ test("opens the mobile menu from the keyboard", async ({ page }) => {
 
 test("submits a valid enquiry and blocks an invalid email", async ({ page }) => {
   await page.goto("/#contact");
-  await page.getByLabel("Full name").fill("Ada Lovelace");
+  await page.getByLabel("Name", { exact: true }).fill("Ada Lovelace");
   await page.getByLabel("Email").fill("not-an-email");
-  await page.getByLabel("Service needed").selectOption("Bookkeeping");
-  await page.getByRole("button", { name: "Begin the conversation →" }).click();
+  await page.getByText("Sole trader", { exact: true }).click();
+  await page.getByText("N/a", { exact: true }).click();
+  await page.getByText("In between", { exact: true }).click();
+  await page
+    .getByLabel("What are you looking for help with?")
+    .fill("Bookkeeping and VAT.");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
 
   await page.getByLabel("Email").fill("ada@example.co.uk");
-  await page.getByLabel("About your business (optional)").fill("A small print studio in Bedford.");
-  await page.getByRole("button", { name: "Begin the conversation →" }).click();
-  await expect(page.getByRole("heading", { name: "Message received." })).toBeVisible();
+  await page
+    .getByLabel("Anything else we should know? (optional)")
+    .fill("A small print studio in Bedford.");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Thanks! We've got your enquiry." }),
+  ).toBeVisible();
 });

@@ -35,7 +35,18 @@ function londonStamp(): string {
 }
 
 export async function sendEnquiryEmails(
-  enquiry: Pick<EnquiryInput, "name" | "email" | "phone" | "service" | "message">,
+  enquiry: Pick<
+    EnquiryInput,
+    | "name"
+    | "email"
+    | "businessName"
+    | "businessType"
+    | "companyRegistered"
+    | "hasAccountant"
+    | "helpWith"
+    | "message"
+    | "updatesOptIn"
+  >,
 ): Promise<{ delivered: true }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = safeFrom();
@@ -46,24 +57,30 @@ export async function sendEnquiryEmails(
 
   const { Resend } = await import("resend");
   const resend = new Resend(apiKey);
-  const phone = enquiry.phone ? enquiry.phone : "Not provided";
+  const businessName = enquiry.businessName ? enquiry.businessName : "Not provided";
   const message = enquiry.message ? enquiry.message : "Not provided";
 
   const notification = await resend.emails.send({
     from,
     to: [to],
     replyTo: enquiry.email,
-    subject: `Website enquiry — ${enquiry.service}`,
+    subject: `Website enquiry — ${enquiry.businessType}`,
     text: [
       "New website enquiry",
       "",
       `Received: ${londonStamp()}`,
       `Name: ${enquiry.name}`,
       `Email: ${enquiry.email}`,
-      `Phone: ${phone}`,
-      `Service: ${enquiry.service}`,
+      `Business name: ${businessName}`,
+      `What best describes them: ${enquiry.businessType}`,
+      `Limited company registered: ${enquiry.companyRegistered}`,
+      `Already has an accountant: ${enquiry.hasAccountant}`,
+      `Wants tax tips and updates: ${enquiry.updatesOptIn ? "Yes please" : "No"}`,
       "",
-      "About the business:",
+      "Looking for help with:",
+      enquiry.helpWith,
+      "",
+      "Anything else:",
       message,
       "",
       "Reply to this message to reach the sender.",

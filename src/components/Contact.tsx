@@ -91,8 +91,13 @@ export async function Contact() {
             <h3 className="font-serif text-[30px] leading-tight font-medium">
               Book your free consultation
             </h3>
-            <p className="mt-2 mb-8 text-[15px] font-light text-muted">
-              No obligation. A clear fixed-fee quote follows.
+            <p className="mt-3 text-[15px] leading-relaxed font-light text-muted">
+              Interested in working together? Tell us a little about your business and
+              what support you&apos;re looking for.
+            </p>
+            <p className="mt-2 mb-8 text-[15px] leading-relaxed font-light text-muted">
+              Marsela reviews every enquiry personally, and if we&apos;re a good fit
+              she&apos;ll be in touch with the next step. No obligation.
             </p>
             {formReady ? (
               <>

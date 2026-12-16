@@ -28,8 +28,8 @@ function cleanEnquiry(input: EnquiryInput): EnquiryInput {
     ...input,
     name: oneLine(input.name),
     email: oneLine(input.email).toLowerCase(),
-    phone: oneLine(input.phone),
-    service: input.service,
+    businessName: oneLine(input.businessName),
+    helpWith: messageBody(input.helpWith),
     message: messageBody(input.message),
     csrfToken: input.csrfToken,
     turnstileToken: input.turnstileToken,
@@ -70,11 +70,17 @@ export async function processEnquiry(
   try {
     parsed = JSON.parse(input.rawBody) as unknown;
   } catch {
-    return { status: 400, body: { ok: false, message: "We could not read that message." } };
+    return {
+      status: 400,
+      body: { ok: false, message: "We could not read that message." },
+    };
   }
 
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { status: 400, body: { ok: false, message: "We could not read that message." } };
+    return {
+      status: 400,
+      body: { ok: false, message: "We could not read that message." },
+    };
   }
 
   const honeypot = "company_website" in parsed ? parsed.company_website : "";
@@ -82,7 +88,8 @@ export async function processEnquiry(
     return { status: 200, body: { ok: true } };
   }
 
-  const token = "csrfToken" in parsed && typeof parsed.csrfToken === "string" ? parsed.csrfToken : "";
+  const token =
+    "csrfToken" in parsed && typeof parsed.csrfToken === "string" ? parsed.csrfToken : "";
   if (!input.cookieToken || !tokensMatch(token, input.cookieToken)) {
     return {
       status: 403,
@@ -105,7 +112,9 @@ export async function processEnquiry(
   const enquiry = cleanEnquiry(result.data);
   const turnstileToken = enquiry.turnstileToken?.trim() ?? "";
   if (!deps.allowBypass) {
-    const passed = turnstileToken ? await deps.verifyTurnstile(turnstileToken, input.ip) : false;
+    const passed = turnstileToken
+      ? await deps.verifyTurnstile(turnstileToken, input.ip)
+      : false;
     if (!passed) {
       return {
         status: 400,
@@ -125,7 +134,8 @@ export async function processEnquiry(
       body: {
         ok: true,
         delivered: true,
-        message: "Thank you. We have received your message and will come back within one working day.",
+        message:
+          "We review every enquiry personally, and if we're a good fit we'll be in touch with the next step.",
       },
     };
   } catch (error) {

@@ -3,7 +3,13 @@
 import Script from "next/script";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { enquirySchema, fieldMessages, serviceOptions } from "@/lib/enquiry";
+import {
+  accountantOptions,
+  businessTypeOptions,
+  enquirySchema,
+  fieldMessages,
+  registeredOptions,
+} from "@/lib/enquiry";
 import { company } from "@/lib/site";
 
 type FieldErrors = Partial<Record<string, string>>;
@@ -11,20 +17,81 @@ type FieldErrors = Partial<Record<string, string>>;
 type FormState = {
   name: string;
   email: string;
-  phone: string;
-  service: (typeof serviceOptions)[number] | "";
+  businessName: string;
+  businessType: (typeof businessTypeOptions)[number] | "";
+  companyRegistered: (typeof registeredOptions)[number] | "";
+  hasAccountant: (typeof accountantOptions)[number] | "";
+  helpWith: string;
   message: string;
+  updatesOptIn: boolean;
   company_website: string;
 };
 
 const emptyForm: FormState = {
   name: "",
   email: "",
-  phone: "",
-  service: "",
+  businessName: "",
+  businessType: "",
+  companyRegistered: "",
+  hasAccountant: "",
+  helpWith: "",
   message: "",
+  updatesOptIn: false,
   company_website: "",
 };
+
+const choiceKeys = ["businessType", "companyRegistered", "hasAccountant"] as const;
+
+function ErrorText({ id, text }: { id: string; text?: string }) {
+  return text ? (
+    <span id={id} className="text-[13px] font-normal text-clay-deep">
+      {text}
+    </span>
+  ) : null;
+}
+
+function ChoiceGroup<T extends string>({
+  id,
+  legend,
+  name,
+  options,
+  value,
+  error,
+  onChange,
+}: {
+  id: string;
+  legend: string;
+  name: string;
+  options: readonly T[];
+  value: T | "";
+  error?: string;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <fieldset
+      className="field m-0 flex-none border-0 p-0"
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? `${id}-error` : undefined}
+    >
+      <legend className="mb-2">{legend}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => (
+          <label key={option} className="choice">
+            <input
+              type="radio"
+              name={name}
+              value={option}
+              checked={value === option}
+              onChange={() => onChange(option)}
+            />
+            <span>{option}</span>
+          </label>
+        ))}
+      </div>
+      <ErrorText id={`${id}-error`} text={error} />
+    </fieldset>
+  );
+}
 
 const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
@@ -119,7 +186,8 @@ export function ContactForm({ nonce }: { nonce?: string }) {
       csrfToken: csrfToken || "0".repeat(32),
       turnstileToken,
     });
-    if (!parsed.success || !form.service) {
+    const missingChoice = choiceKeys.some((key) => !form[key]);
+    if (!parsed.success || missingChoice) {
       const nextErrors: FieldErrors = {};
       if (!parsed.success) {
         for (const issue of parsed.error.issues) {
@@ -129,8 +197,10 @@ export function ContactForm({ nonce }: { nonce?: string }) {
           }
         }
       }
-      if (!form.service) {
-        nextErrors.service = fieldMessages.service;
+      for (const key of choiceKeys) {
+        if (!form[key]) {
+          nextErrors[key] = fieldMessages[key];
+        }
       }
       if (!csrfToken) {
         nextErrors.csrfToken = fieldMessages.csrfToken;
@@ -172,7 +242,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
       }
       setDone(
         data.message ??
-          "Thank you. We have received your message and will come back within one working day.",
+          "We review every enquiry personally, and if we're a good fit we'll be in touch with the next step.",
       );
       setForm(emptyForm);
       setErrors({});
@@ -186,7 +256,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
   if (done) {
     return (
       <div
-        className="rounded-2xl border border-sage/20 bg-sage-soft/60 px-7 py-10 md:px-10"
+        className="rounded-2xl border border-line bg-peach px-7 py-10 md:px-10"
         role="status"
       >
         <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-sage text-white">
@@ -205,7 +275,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
           </svg>
         </span>
         <h3 ref={successRef} tabIndex={-1} className="font-serif text-4xl font-medium">
-          Message received.
+          Thanks! We&apos;ve got your enquiry.
         </h3>
         <p className="mt-4 max-w-md text-base leading-relaxed font-light">{done}</p>
         <button
@@ -219,7 +289,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             }
           }}
         >
-          Send another message
+          Send another enquiry
         </button>
       </div>
     );
@@ -244,7 +314,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
       </div>
       <div className="flex flex-wrap gap-5">
         <label className="field" htmlFor={`${baseId}-name`}>
-          Full name
+          Name
           <input
             id={`${baseId}-name`}
             name="name"
@@ -256,14 +326,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             aria-describedby={errors.name ? `${baseId}-name-error` : undefined}
             onChange={(event) => update("name", event.target.value)}
           />
-          {errors.name ? (
-            <span
-              id={`${baseId}-name-error`}
-              className="text-[13px] font-normal text-clay-deep"
-            >
-              {errors.name}
-            </span>
-          ) : null}
+          <ErrorText id={`${baseId}-name-error`} text={errors.name} />
         </label>
         <label className="field" htmlFor={`${baseId}-email`}>
           Email
@@ -278,91 +341,94 @@ export function ContactForm({ nonce }: { nonce?: string }) {
             aria-describedby={errors.email ? `${baseId}-email-error` : undefined}
             onChange={(event) => update("email", event.target.value)}
           />
-          {errors.email ? (
-            <span
-              id={`${baseId}-email-error`}
-              className="text-[13px] font-normal text-clay-deep"
-            >
-              {errors.email}
-            </span>
-          ) : null}
+          <ErrorText id={`${baseId}-email-error`} text={errors.email} />
         </label>
       </div>
-      <div className="flex flex-wrap gap-5">
-        <label className="field" htmlFor={`${baseId}-phone`}>
-          <span>
-            Phone <span className="font-normal text-label">(optional)</span>
-          </span>
-          <input
-            id={`${baseId}-phone`}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            value={form.phone}
-            aria-invalid={errors.phone ? true : undefined}
-            aria-describedby={errors.phone ? `${baseId}-phone-error` : undefined}
-            onChange={(event) => update("phone", event.target.value)}
-          />
-          {errors.phone ? (
-            <span
-              id={`${baseId}-phone-error`}
-              className="text-[13px] font-normal text-clay-deep"
-            >
-              {errors.phone}
-            </span>
-          ) : null}
-        </label>
-        <label className="field" htmlFor={`${baseId}-service`}>
-          Service needed
-          <select
-            id={`${baseId}-service`}
-            name="service"
-            required
-            value={form.service}
-            aria-invalid={errors.service ? true : undefined}
-            aria-describedby={errors.service ? `${baseId}-service-error` : undefined}
-            onChange={(event) =>
-              update("service", event.target.value as FormState["service"])
-            }
-          >
-            <option value="">Select a service</option>
-            {serviceOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          {errors.service ? (
-            <span
-              id={`${baseId}-service-error`}
-              className="text-[13px] font-normal text-clay-deep"
-            >
-              {errors.service}
-            </span>
-          ) : null}
-        </label>
-      </div>
-      <label className="field" htmlFor={`${baseId}-message`}>
+      <label className="field flex-none" htmlFor={`${baseId}-business`}>
         <span>
-          About your business <span className="font-normal text-label">(optional)</span>
+          Business name <span className="font-normal text-label">(optional)</span>
+        </span>
+        <input
+          id={`${baseId}-business`}
+          name="businessName"
+          type="text"
+          autoComplete="organization"
+          value={form.businessName}
+          aria-invalid={errors.businessName ? true : undefined}
+          aria-describedby={errors.businessName ? `${baseId}-business-error` : undefined}
+          onChange={(event) => update("businessName", event.target.value)}
+        />
+        <ErrorText id={`${baseId}-business-error`} text={errors.businessName} />
+      </label>
+      <ChoiceGroup
+        id={`${baseId}-type`}
+        legend="What best describes you?"
+        name="businessType"
+        options={businessTypeOptions}
+        value={form.businessType}
+        error={errors.businessType}
+        onChange={(value) => update("businessType", value)}
+      />
+      <ChoiceGroup
+        id={`${baseId}-registered`}
+        legend="If you're a limited company, is your company registered?"
+        name="companyRegistered"
+        options={registeredOptions}
+        value={form.companyRegistered}
+        error={errors.companyRegistered}
+        onChange={(value) => update("companyRegistered", value)}
+      />
+      <ChoiceGroup
+        id={`${baseId}-accountant`}
+        legend="Do you already have an accountant?"
+        name="hasAccountant"
+        options={accountantOptions}
+        value={form.hasAccountant}
+        error={errors.hasAccountant}
+        onChange={(value) => update("hasAccountant", value)}
+      />
+      <label className="field flex-none" htmlFor={`${baseId}-help`}>
+        What are you looking for help with?
+        <textarea
+          id={`${baseId}-help`}
+          name="helpWith"
+          rows={3}
+          required
+          value={form.helpWith}
+          aria-invalid={errors.helpWith ? true : undefined}
+          aria-describedby={errors.helpWith ? `${baseId}-help-error` : undefined}
+          onChange={(event) => update("helpWith", event.target.value)}
+        />
+        <ErrorText id={`${baseId}-help-error`} text={errors.helpWith} />
+      </label>
+      <label className="field flex-none" htmlFor={`${baseId}-message`}>
+        <span>
+          Anything else we should know?{" "}
+          <span className="font-normal text-label">(optional)</span>
         </span>
         <textarea
           id={`${baseId}-message`}
           name="message"
-          rows={4}
+          rows={3}
           value={form.message}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}
           onChange={(event) => update("message", event.target.value)}
         />
-        {errors.message ? (
-          <span
-            id={`${baseId}-message-error`}
-            className="text-[13px] font-normal text-clay-deep"
-          >
-            {errors.message}
-          </span>
-        ) : null}
+        <ErrorText id={`${baseId}-message-error`} text={errors.message} />
+      </label>
+      <label className="flex items-start gap-3 text-[14px] leading-relaxed text-muted">
+        <input
+          type="checkbox"
+          name="updatesOptIn"
+          className="mt-1 h-4 w-4 shrink-0 accent-clay"
+          checked={form.updatesOptIn}
+          onChange={(event) => update("updatesOptIn", event.target.checked)}
+        />
+        <span>
+          Yes please, I&apos;d also like helpful tax tips, deadline reminders and business
+          updates from Halili &amp; Co. You can unsubscribe at any time.
+        </span>
       </label>
       {siteKey ? (
         <div>
@@ -381,10 +447,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
         </div>
       ) : null}
       {formError ? (
-        <p
-          role="alert"
-          className="rounded-xl bg-peach/60 px-4 py-3 text-sm text-clay-deep"
-        >
+        <p role="alert" className="rounded-xl bg-peach px-4 py-3 text-sm text-clay-deep">
           {formError}
         </p>
       ) : null}
@@ -393,7 +456,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
         className="btn btn-primary mt-2 w-full sm:w-auto sm:self-start"
         disabled={pending || !csrfToken}
       >
-        {pending ? "Sending…" : "Begin the conversation →"}
+        {pending ? "Sending…" : "Send enquiry"}
       </button>
     </form>
   );

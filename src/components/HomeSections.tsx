@@ -398,7 +398,12 @@ export function Faq() {
     <section id="faq" className="page scroll-mt-24 py-24 md:py-32">
       <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <div data-reveal>
-          <h2 className="display text-[44px] md:text-[60px]">FAQ</h2>
+          <h2 className="display text-[44px] md:text-[60px]">
+            FAQ{" "}
+            <span className="mt-2 block text-[24px] text-muted md:text-[30px]">
+              (Frequently asked questions)
+            </span>
+          </h2>
         </div>
         <div className="flex flex-col gap-3" data-reveal="2">
           {faqs.map((faq) => (

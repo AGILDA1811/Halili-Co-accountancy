@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { Logo } from "@/components/Logo";
-import { company, openingHours, publicPhone } from "@/lib/site";
+import { company, openingHours, publicPhone, whatsappUrl } from "@/lib/site";
 
 const explore = [
   { href: "/#who", label: "Who we help" },
@@ -60,6 +60,16 @@ export function Footer() {
                 href={`tel:${phone.replace(/\s/g, "")}`}
               >
                 {phone}
+              </a>
+            ) : null}
+            {phone ? (
+              <a
+                className="self-start text-paper/80 transition-colors hover:text-blush"
+                href={whatsappUrl(phone)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp us
               </a>
             ) : null}
           </div>

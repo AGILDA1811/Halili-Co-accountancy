@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { ArrowRightIcon } from "@/components/icons";
 import { Logo } from "@/components/Logo";
 import { contactFormReady } from "@/lib/form-ready";
-import { company } from "@/lib/site";
+import { company, publicPhone, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book a free consultation",
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default async function BookPage() {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const formReady = contactFormReady();
+  const phone = publicPhone();
 
   return (
     <main id="main" className="bg-night px-4 py-10 md:py-14">
@@ -35,6 +36,27 @@ export default async function BookPage() {
             Marsela reviews every enquiry personally, and if we&apos;re a good fit
             she&apos;ll be in touch with the next step.
           </p>
+          {phone ? (
+            <p className="-mt-3 mb-7 text-[14.5px] leading-relaxed text-muted">
+              Prefer to chat?{" "}
+              <a
+                className="font-medium text-clay-deep underline underline-offset-2"
+                href={whatsappUrl(phone)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Message us on WhatsApp
+              </a>{" "}
+              or call{" "}
+              <a
+                className="font-medium text-clay-deep underline underline-offset-2"
+                href={`tel:${phone.replace(/\s/g, "")}`}
+              >
+                {phone}
+              </a>
+              .
+            </p>
+          ) : null}
           {formReady ? (
             <>
               <noscript>

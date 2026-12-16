@@ -99,6 +99,13 @@ export const PhoneIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const ChatIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6z" />
+    <path d="M9 10.5h6M9 13.5h4" />
+  </Icon>
+);
+
 export const PinIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" />

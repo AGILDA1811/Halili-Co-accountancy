@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 
 import {
   ArrowRightIcon,
+  ChatIcon,
   ClockIcon,
   MailIcon,
   PhoneIcon,
   PinIcon,
 } from "@/components/icons";
-import { company, openingHours, publicPhone } from "@/lib/site";
+import { company, openingHours, publicPhone, whatsappUrl } from "@/lib/site";
 
 function InfoRow({
   icon,
@@ -62,6 +63,18 @@ export function Contact() {
                 <InfoRow icon={<PhoneIcon size={19} />} label="PHONE">
                   <a className="link-underline" href={`tel:${phone.replace(/\s/g, "")}`}>
                     {phone}
+                  </a>
+                </InfoRow>
+              ) : null}
+              {phone ? (
+                <InfoRow icon={<ChatIcon size={19} />} label="WHATSAPP">
+                  <a
+                    className="link-underline"
+                    href={whatsappUrl(phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Message us on WhatsApp
                   </a>
                 </InfoRow>
               ) : null}

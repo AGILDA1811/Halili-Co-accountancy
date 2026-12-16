@@ -24,6 +24,11 @@ export function publicPhone(): string {
   return /^[0-9+().\s-]{7,30}$/.test(raw) ? raw : "";
 }
 
+/** A wa.me link that opens a WhatsApp chat with the given number. */
+export function whatsappUrl(phone: string): string {
+  return `https://wa.me/${phone.replace(/\D/g, "")}`;
+}
+
 export const openingHours = [
   {
     label: "Monday – Friday",

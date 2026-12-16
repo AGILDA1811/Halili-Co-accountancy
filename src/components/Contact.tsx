@@ -1,8 +1,6 @@
-import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { ContactForm } from "@/components/ContactForm";
 import {
   ArrowRightIcon,
   ClockIcon,
@@ -10,7 +8,6 @@ import {
   PhoneIcon,
   PinIcon,
 } from "@/components/icons";
-import { contactFormReady } from "@/lib/form-ready";
 import { company, openingHours, publicPhone } from "@/lib/site";
 
 function InfoRow({
@@ -35,20 +32,12 @@ function InfoRow({
   );
 }
 
-/**
- * The contact panel. On the home page it shows contact details and a button to
- * the booking page; on /book it holds the consultation form itself.
- */
-export async function Contact({ variant = "home" }: { variant?: "home" | "book" }) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+/** Contact details plus a button to the booking page at /book. */
+export function Contact() {
   const phone = publicPhone();
-  const formReady = contactFormReady();
 
   return (
-    <section
-      id={variant === "home" ? "contact" : undefined}
-      className="scroll-mt-24 pb-24 md:pb-32"
-    >
+    <section id="contact" className="scroll-mt-24 pb-24 md:pb-32">
       <div className="page">
         <div className="grid overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_40px_90px_-50px_rgb(60_40_30/0.5)] lg:grid-cols-[0.85fr_1.15fr]">
           <div
@@ -96,67 +85,23 @@ export async function Contact({ variant = "home" }: { variant?: "home" | "book" 
             </div>
           </div>
           <div className="p-6 sm:p-8 md:p-12" data-reveal="2">
-            {variant === "home" ? (
-              <div className="flex h-full flex-col justify-center">
-                <h3 className="font-serif text-[30px] leading-tight font-medium">
-                  Book your free consultation
-                </h3>
-                <p className="mt-3 text-[15.5px] leading-relaxed font-light text-muted">
-                  Interested in working together? Answer a few short questions about your
-                  business and what support you&apos;re looking for.
-                </p>
-                <p className="mt-2 text-[15.5px] leading-relaxed font-light text-muted">
-                  Marsela reviews every enquiry personally, and if we&apos;re a good fit
-                  she&apos;ll be in touch with the next step. No obligation.
-                </p>
-                <Link href="/book" className="btn btn-primary mt-8 self-start">
-                  Book a free consultation
-                  <ArrowRightIcon size={17} />
-                </Link>
-              </div>
-            ) : (
-              <>
-                <h2 className="font-serif text-[30px] leading-tight font-medium">
-                  Tell us about your business
-                </h2>
-                <p className="mt-2 mb-8 text-[15px] leading-relaxed font-light text-muted">
-                  It takes about two minutes. No obligation.
-                </p>
-                {formReady ? (
-                  <>
-                    <noscript>
-                      <p className="mb-4 text-base leading-relaxed">
-                        This form needs JavaScript. Email{" "}
-                        <a className="underline" href={`mailto:${company.email}`}>
-                          {company.email}
-                        </a>
-                        .
-                      </p>
-                    </noscript>
-                    <ContactForm nonce={nonce} />
-                  </>
-                ) : (
-                  <div className="rounded-2xl border border-line bg-cream px-7 py-9 md:px-9">
-                    <p className="text-[16.5px] leading-relaxed font-light text-muted">
-                      Email us a few lines about your business — who you are, what you
-                      need help with and the best way to reach you. We reply within 3
-                      working days.
-                    </p>
-                    <a
-                      className="btn btn-primary mt-7"
-                      href={`mailto:${company.email}?subject=${encodeURIComponent("Free consultation enquiry")}`}
-                    >
-                      Email {company.email}
-                      <ArrowRightIcon size={17} />
-                    </a>
-                    <p className="mt-6 text-[14px] font-light text-label">
-                      Or call in at {company.street}, {company.locality} during opening
-                      hours.
-                    </p>
-                  </div>
-                )}
-              </>
-            )}
+            <div className="flex h-full flex-col justify-center">
+              <h3 className="font-serif text-[30px] leading-tight font-medium">
+                Book your free consultation
+              </h3>
+              <p className="mt-3 text-[15.5px] leading-relaxed font-light text-muted">
+                Interested in working together? Answer a few short questions about your
+                business and what support you&apos;re looking for.
+              </p>
+              <p className="mt-2 text-[15.5px] leading-relaxed font-light text-muted">
+                Marsela reviews every enquiry personally, and if we&apos;re a good fit
+                she&apos;ll be in touch with the next step. No obligation.
+              </p>
+              <Link href="/book" className="btn btn-primary mt-8 self-start">
+                Book a free consultation
+                <ArrowRightIcon size={17} />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -72,7 +72,7 @@ function ChoiceGroup<T extends string>({
       aria-describedby={error ? `${id}-error` : undefined}
     >
       <legend className="mb-2">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-2">
         {options.map((option) => (
           <label key={option} className="choice">
             <input
@@ -294,7 +294,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
   }
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
+    <form className="enquiry-form flex flex-col gap-5" onSubmit={onSubmit} noValidate>
       <div
         className="absolute -left-[9999px] h-px w-px overflow-hidden"
         aria-hidden="true"
@@ -310,38 +310,36 @@ export function ContactForm({ nonce }: { nonce?: string }) {
           />
         </label>
       </div>
-      <div className="flex flex-wrap gap-5">
-        <label className="field" htmlFor={`${baseId}-name`}>
-          Name
-          <input
-            id={`${baseId}-name`}
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            value={form.name}
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? `${baseId}-name-error` : undefined}
-            onChange={(event) => update("name", event.target.value)}
-          />
-          <ErrorText id={`${baseId}-name-error`} text={errors.name} />
-        </label>
-        <label className="field" htmlFor={`${baseId}-email`}>
-          Email
-          <input
-            id={`${baseId}-email`}
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={form.email}
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={errors.email ? `${baseId}-email-error` : undefined}
-            onChange={(event) => update("email", event.target.value)}
-          />
-          <ErrorText id={`${baseId}-email-error`} text={errors.email} />
-        </label>
-      </div>
+      <label className="field flex-none" htmlFor={`${baseId}-name`}>
+        Name
+        <input
+          id={`${baseId}-name`}
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          value={form.name}
+          aria-invalid={errors.name ? true : undefined}
+          aria-describedby={errors.name ? `${baseId}-name-error` : undefined}
+          onChange={(event) => update("name", event.target.value)}
+        />
+        <ErrorText id={`${baseId}-name-error`} text={errors.name} />
+      </label>
+      <label className="field flex-none" htmlFor={`${baseId}-email`}>
+        Email
+        <input
+          id={`${baseId}-email`}
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          value={form.email}
+          aria-invalid={errors.email ? true : undefined}
+          aria-describedby={errors.email ? `${baseId}-email-error` : undefined}
+          onChange={(event) => update("email", event.target.value)}
+        />
+        <ErrorText id={`${baseId}-email-error`} text={errors.email} />
+      </label>
       <label className="field flex-none" htmlFor={`${baseId}-business`}>
         <span>
           Business name <span className="font-normal text-label">(optional)</span>
@@ -390,7 +388,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
         <textarea
           id={`${baseId}-help`}
           name="helpWith"
-          rows={3}
+          rows={2}
           required
           value={form.helpWith}
           aria-invalid={errors.helpWith ? true : undefined}
@@ -407,7 +405,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
         <textarea
           id={`${baseId}-message`}
           name="message"
-          rows={3}
+          rows={2}
           value={form.message}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${baseId}-message-error` : undefined}
@@ -438,7 +436,7 @@ export function ContactForm({ nonce }: { nonce?: string }) {
       ) : null}
       <button
         type="submit"
-        className="btn btn-primary mt-2 w-full sm:w-auto sm:self-start"
+        className="btn btn-primary mt-2 w-full justify-center rounded-md"
         disabled={pending || !csrfToken}
       >
         {pending ? "Sending…" : "Send enquiry"}

@@ -3,6 +3,7 @@ export const company = {
   tradingName: "Halili & Co. Accountancy",
   companyNumber: "17587715",
   email: "info@haliliaccountancy.co.uk",
+  phone: "+44 7555 687710",
   street: "37 Mill Street",
   locality: "Bedford",
   postcode: "MK40 3EU",
@@ -17,8 +18,9 @@ function publicText(name: string, max: number): string {
   return raw;
 }
 
+/** The practice phone number. NEXT_PUBLIC_PHONE overrides it when set. */
 export function publicPhone(): string {
-  const raw = publicText("NEXT_PUBLIC_PHONE", 30);
+  const raw = publicText("NEXT_PUBLIC_PHONE", 30) || company.phone;
   return /^[0-9+().\s-]{7,30}$/.test(raw) ? raw : "";
 }
 

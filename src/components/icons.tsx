@@ -178,6 +178,7 @@ export const serviceIcons = {
   vat: PercentIcon,
   payroll: PeopleIcon,
   tax: DocumentIcon,
+  formation: BuildingIcon,
 } as const;
 
 export type ServiceIconName = keyof typeof serviceIcons;

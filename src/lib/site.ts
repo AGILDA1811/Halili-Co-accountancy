@@ -94,13 +94,20 @@ export const services = [
     description:
       "Personal tax returns for the self-employed, landlords and company directors, with HMRC registration and correspondence handled for you.",
   },
+  {
+    number: "07",
+    icon: "formation",
+    title: "Company formations",
+    description:
+      "Setting up a new limited company: registration with Companies House, registered office, share structure, and HMRC registration for corporation tax, VAT and PAYE.",
+  },
 ] as const;
 
 export const audiences = [
   {
     icon: "user",
     title: "Sole traders",
-    body: "Self Assessment, bookkeeping and MTD for Income Tax, sorted without the jargon.",
+    body: "Self Assessment, bookkeeping and MTD for Income Tax.",
     tags: ["Self Assessment", "MTD", "Bookkeeping"],
   },
   {
@@ -186,10 +193,6 @@ export const highlights = [
     title: "Fixed fee, agreed up front",
     body: "A clear monthly or annual price in writing. No hourly billing, no surprises.",
   },
-  {
-    title: "Reply within one working day",
-    body: "Ask by email, phone or in person at Mill Street — we come back quickly.",
-  },
 ] as const;
 
 export const faqs = [
@@ -206,7 +209,7 @@ export const faqs = [
   {
     question: "Can you take over from my current accountant?",
     answer:
-      "Yes. We handle the professional clearance with your previous accountant, collect your records and set up your software so the switch is painless.",
+      "Yes. We handle the professional clearance with your previous accountant, collect your records and set up your software so the switch is easy.",
   },
   {
     question: "Am I ready for Making Tax Digital for Income Tax?",

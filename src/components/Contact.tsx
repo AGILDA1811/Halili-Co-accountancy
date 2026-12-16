@@ -60,8 +60,8 @@ export async function Contact({ variant = "home" }: { variant?: "home" | "book" 
               Let&apos;s talk <span className="text-gradient-light italic">numbers.</span>
             </h2>
             <p className="mt-6 mb-12 max-w-md text-[16.5px] leading-relaxed font-light text-paper/75">
-              Tell us a little about your business and we&apos;ll come back within one
-              working day with next steps.
+              Tell us a little about your business and we&apos;ll come back within 3
+              working days with next steps.
             </p>
             <div className="mt-auto flex flex-col gap-7">
               <InfoRow icon={<MailIcon size={19} />} label="EMAIL">
@@ -139,8 +139,8 @@ export async function Contact({ variant = "home" }: { variant?: "home" | "book" 
                   <div className="rounded-2xl border border-line bg-cream px-7 py-9 md:px-9">
                     <p className="text-[16.5px] leading-relaxed font-light text-muted">
                       Email us a few lines about your business — who you are, what you
-                      need help with and the best way to reach you. We reply within one
-                      working day.
+                      need help with and the best way to reach you. We reply within 3
+                      working days.
                     </p>
                     <a
                       className="btn btn-primary mt-7"

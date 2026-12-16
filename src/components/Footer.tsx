@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
-import { ArrowRightIcon } from "@/components/icons";
 import { Logo } from "@/components/Logo";
 import { company, openingHours, publicPhone } from "@/lib/site";
 
@@ -23,17 +22,6 @@ export function Footer() {
   return (
     <footer className="dark-glow bg-night text-paper">
       <div className="page">
-        <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/10 py-16 md:py-20">
-          <h2 className="display max-w-2xl text-[40px] md:text-[60px]">
-            Ready for <span className="text-gradient-light italic">calmer</span>{" "}
-            deadlines?
-          </h2>
-          <Link href="/book" className="btn btn-accent">
-            Book a free consultation
-            <ArrowRightIcon size={17} />
-          </Link>
-        </div>
-
         <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.15fr]">
           <div className="flex max-w-sm flex-col gap-6">
             <Logo variant="light" />

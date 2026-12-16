@@ -68,10 +68,7 @@ function HeroVisual() {
       <div className="card-float relative z-10 p-6 sm:p-7">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.22em] text-label uppercase">
-              Your year at a glance
-            </p>
-            <p className="mt-1.5 font-serif text-[28px] leading-none font-medium">
+            <p className="mt-5 font-serif text-[28px] leading-none font-medium">
               Books up to date
             </p>
           </div>
@@ -161,10 +158,10 @@ export function Hero() {
             </span>
             Accountants in Bedford · Serving clients across the UK
           </p>
-          <h1 className="display intro intro-2 mt-8 text-[48px] sm:text-[64px] lg:text-[84px] lg:leading-[1.02]">
-            Clear numbers.
-            <br />
-            <span className="text-shine italic">Calm</span> deadlines.
+          <h1 className="display intro intro-2 mt-8 text-[40px] sm:text-[52px] lg:text-[62px] lg:leading-[1.06]">
+            We make day-to-day accounting{" "}
+            <span className="text-shine italic">a breeze</span> so you can focus on what
+            matters.
           </h1>
           <p className="intro intro-3 mt-7 max-w-xl text-[18px] leading-relaxed font-light text-muted">
             Friendly, fixed-fee accountants for sole traders, landlords and small limited
@@ -181,11 +178,7 @@ export function Hero() {
             </Link>
           </div>
           <ul className="intro intro-4 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[14px] text-muted">
-            {[
-              "Free first consultation",
-              "Fixed-fee quotes",
-              "Reply within one working day",
-            ].map((item) => (
+            {["Free first consultation", "Fixed-fee quotes"].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-peach text-clay-deep">
                   <CheckIcon size={12} strokeWidth={2.4} />
@@ -241,16 +234,7 @@ export function Statement() {
   return (
     <section className="dark-glow bg-night text-paper" aria-label="How we work with you">
       <div className="page py-24 md:py-32">
-        <div className="flex flex-wrap items-center gap-12 md:gap-16" data-reveal>
-          <LogoMark variant="light" className="h-36 w-26 shrink-0 opacity-90" />
-          <p className="max-w-4xl flex-1 font-serif text-[32px] leading-[1.18] font-normal md:text-[50px]">
-            We keep your books in order so you can keep your mind on the business.{" "}
-            <span className="text-gradient-light italic">
-              One team, one fixed fee, no surprises.
-            </span>
-          </p>
-        </div>
-        <div className="mt-20 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
           {highlights.map((item, index) => (
             <div
               key={item.title}
@@ -347,17 +331,9 @@ export function WhoWeHelp() {
 export function Services() {
   return (
     <section id="services" className="page scroll-mt-24 py-24 md:py-32">
-      <div className="mb-16 flex flex-wrap items-end justify-between gap-8" data-reveal>
-        <div>
-          <p className="eyebrow">What we do</p>
-          <h2 className="display text-[44px] md:text-[68px]">
-            Six services. <span className="text-gradient italic">One office.</span>
-          </h2>
-        </div>
-        <p className="max-w-md text-[17px] leading-relaxed font-light text-muted">
-          Pick a single service or hand us the lot. Every client gets a named contact and
-          a clear fixed quote before work begins.
-        </p>
+      <div className="mb-12" data-reveal>
+        <p className="eyebrow">What we do</p>
+        <h2 className="sr-only">Our services</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {services.map((service, index) => {
@@ -528,8 +504,7 @@ export function PrintSection() {
         <div data-reveal>
           <p className="eyebrow">Also in store</p>
           <h2 className="display mb-6 text-[44px] md:text-[64px]">
-            Printing &amp; stationery,{" "}
-            <span className="text-gradient italic">downstairs.</span>
+            Printing &amp; <span className="text-gradient italic">stationery.</span>
           </h2>
           <p className="mb-9 max-w-xl text-[17px] leading-relaxed font-light text-muted">
             Pop into our Mill Street shop for everyday printing, copying and scanning,
@@ -569,16 +544,22 @@ export function About() {
               </li>
             ))}
           </ul>
+          <p className="mb-6 font-serif text-[30px] leading-snug text-paper italic md:text-[34px]">
+            A friendly expert in your corner.
+          </p>
           <p className="mb-5 text-[17px] leading-[1.75] font-light text-paper/80">
             Marsela founded Halili &amp; Co. after years leading a VAT team in London,
             helping businesses get their indirect tax right. She holds an MBA in
-            Leadership and Enterprise and a degree in Economics, and is studying towards
-            ACCA.
+            Leadership and Enterprise and a degree in Economics, and brings 6+ years&apos;
+            experience working with sole traders and small businesses in construction,
+            beauty, hospitality and more.
           </p>
-          <blockquote className="my-9 border-l-2 border-blush pl-6 font-serif text-[26px] leading-snug text-paper italic">
-            “Give small businesses in Bedford the same care and precision larger firms
-            expect — at a fee that makes sense.”
-          </blockquote>
+          <p className="mb-9 text-[17px] leading-[1.75] font-light text-paper/80">
+            She started the firm because business owners deserve someone who does things
+            properly and helps them grow along the way. Choose only the services you need,
+            work alongside Marsela, or hand everything over and focus on running your
+            business. However you&apos;d like to work, she&apos;ll make it simple.
+          </p>
           <Link href="/book" className="btn btn-accent">
             Talk to Marsela
             <ArrowRightIcon size={17} />
@@ -603,8 +584,7 @@ export function Faq() {
             Good to <span className="text-gradient italic">know.</span>
           </h2>
           <p className="mt-6 max-w-sm text-[17px] leading-relaxed font-light text-muted">
-            Something else on your mind? Send us a note and we&apos;ll reply within one
-            working day.
+            Something else on your mind? Send us a note.
           </p>
           <Link href="/book" className="btn btn-secondary mt-8">
             Ask a question

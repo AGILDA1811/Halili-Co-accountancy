@@ -99,7 +99,7 @@ export async function sendEnquiryEmails(
       text: [
         `Hello ${enquiry.name},`,
         "",
-        "Thank you for contacting Halili & Co Accountancy. We have received your message and will come back within one working day.",
+        "Thank you for contacting Halili & Co Accountancy. We have received your message and will come back within 3 working days.",
         "",
         "This is an automatic confirmation. Please wait until we agree a secure way to share documents before sending tax records or identification.",
         "",

@@ -13,11 +13,9 @@ test.beforeEach(async ({ page }) => {
 test("shows the practice homepage and legal pages", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Clear numbers/ }),
+    page.getByRole("heading", { level: 1, name: /day-to-day accounting/ }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Six services. One office." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Our services" })).toBeVisible();
   await expect(page.getByText("01")).toBeVisible();
   await expect(page.getByText("company no. 17587715")).toBeVisible();
   await page.getByRole("link", { name: "Privacy policy" }).click();

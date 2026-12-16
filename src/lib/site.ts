@@ -184,17 +184,6 @@ export const printTags = [
   "School supplies",
 ] as const;
 
-export const highlights = [
-  {
-    title: "One named contact",
-    body: "The same person looks after your books, your returns and your questions.",
-  },
-  {
-    title: "Fixed fee, agreed up front",
-    body: "A clear monthly or annual price in writing. No hourly billing, no surprises.",
-  },
-] as const;
-
 export const faqs = [
   {
     question: "Do you only work with businesses in Bedford?",

@@ -18,7 +18,6 @@ import {
   audiences,
   company,
   faqs,
-  highlights,
   marquee,
   printTags,
   services,
@@ -104,36 +103,6 @@ export function Marquee() {
         </div>
       </div>
     </div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Statement                                                           */
-/* ------------------------------------------------------------------ */
-
-export function Statement() {
-  return (
-    <section className="dark-glow bg-night text-paper" aria-label="How we work with you">
-      <div className="page py-24 md:py-32">
-        <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
-          {highlights.map((item, index) => (
-            <div
-              key={item.title}
-              data-reveal={String(index + 1)}
-              className="bg-night-soft/90 p-8 md:p-10"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-blush text-blush">
-                <CheckIcon size={18} />
-              </span>
-              <h3 className="mt-6 text-[19px] font-medium">{item.title}</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed font-light text-paper/70">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 

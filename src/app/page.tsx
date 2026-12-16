@@ -11,7 +11,6 @@ import {
   PrintSection,
   Services,
   Software,
-  Statement,
   WhoWeHelp,
 } from "@/components/HomeSections";
 import { accountingJsonLd } from "@/lib/jsonld";
@@ -32,7 +31,6 @@ export default async function HomePage() {
       />
       <Hero />
       <Marquee />
-      <Statement />
       <WhoWeHelp />
       <Services />
       <Software />

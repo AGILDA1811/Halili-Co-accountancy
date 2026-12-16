@@ -1,14 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { canonicalRedirectUrl } from "@/lib/canonical-host";
 import {
   baselineSecurityHeaders,
   contentSecurityPolicy,
   createNonce,
 } from "@/lib/security-headers";
+import { canonicalSiteUrl } from "@/lib/site";
 
 const MAX_CONTACT_BYTES = 16_384;
 
 export function proxy(request: NextRequest) {
+  const canonical = canonicalRedirectUrl(
+    request.nextUrl,
+    request.headers.get("host"),
+    canonicalSiteUrl(),
+    process.env.VERCEL_ENV,
+  );
+  if (canonical) {
+    return NextResponse.redirect(canonical, 308);
+  }
+
   if (request.nextUrl.pathname === "/api/contact" && request.method === "POST") {
     const length = Number(request.headers.get("content-length") ?? "0");
     if (Number.isFinite(length) && length > MAX_CONTACT_BYTES) {

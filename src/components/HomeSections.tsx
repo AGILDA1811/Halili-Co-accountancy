@@ -5,12 +5,10 @@ import {
   ArrowUpRightIcon,
   BuildingIcon,
   CheckIcon,
-  ClockIcon,
   HardHatIcon,
   HomeIcon,
   PlusIcon,
   PrinterIcon,
-  ShieldIcon,
   SparkIcon,
   UserIcon,
   serviceIcons,
@@ -32,133 +30,19 @@ import {
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */
 
-const barHeights = [
-  "h-[38%]",
-  "h-[52%]",
-  "h-[44%]",
-  "h-[63%]",
-  "h-[58%]",
-  "h-[72%]",
-  "h-[66%]",
-  "h-[80%]",
-  "h-[74%]",
-  "h-[88%]",
-  "h-[84%]",
-  "h-[96%]",
-];
-
-const barDelays = [
-  "[animation-delay:300ms]",
-  "[animation-delay:350ms]",
-  "[animation-delay:400ms]",
-  "[animation-delay:450ms]",
-  "[animation-delay:500ms]",
-  "[animation-delay:550ms]",
-  "[animation-delay:600ms]",
-  "[animation-delay:650ms]",
-  "[animation-delay:700ms]",
-  "[animation-delay:750ms]",
-  "[animation-delay:800ms]",
-  "[animation-delay:850ms]",
-];
-
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[30rem] lg:mx-0" aria-hidden="true">
-      <div className="card-float relative z-10 p-6 sm:p-7">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="mt-5 font-serif text-[28px] leading-none font-medium">
-              Books up to date
-            </p>
-          </div>
-          <span className="pill pill-sage">
-            <span className="dot-live" />
-            Live
-          </span>
-        </div>
-
-        <div className="mt-7 flex h-32 items-end gap-1.5 sm:gap-2">
-          {barHeights.map((height, index) => (
-            <span
-              key={height}
-              className={`bar flex-1 ${height} ${barDelays[index]} ${index < 9 ? "" : "bar-muted"}`}
-            />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between text-[10px] tracking-[0.15em] text-label">
-          <span>APR</span>
-          <span>JUL</span>
-          <span>OCT</span>
-          <span>JAN</span>
-          <span>MAR</span>
-        </div>
-
-        <ul className="mt-6 flex flex-col divide-y divide-line border-t border-line">
-          <li className="flex items-center justify-between gap-3 py-3.5">
-            <span className="flex items-center gap-3 text-[14.5px]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-peach text-clay-deep">
-                <CheckIcon size={16} />
-              </span>
-              VAT return · Q3
-            </span>
-            <span className="pill pill-sage">Filed</span>
-          </li>
-          <li className="flex items-center justify-between gap-3 py-3.5">
-            <span className="flex items-center gap-3 text-[14.5px]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-peach text-clay-deep">
-                <CheckIcon size={16} />
-              </span>
-              Payroll · RTI
-            </span>
-            <span className="pill pill-sage">Submitted</span>
-          </li>
-          <li className="flex items-center justify-between gap-3 py-3.5">
-            <span className="flex items-center gap-3 text-[14.5px]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-soft text-amber">
-                <ClockIcon size={16} />
-              </span>
-              Self Assessment
-            </span>
-            <span className="pill pill-amber">Due 31 Jan</span>
-          </li>
-        </ul>
-      </div>
-
-      <div className="card-float absolute -top-6 -left-4 z-20 hidden animate-float items-center gap-3 px-4 py-3 sm:flex lg:-left-12">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-blush">
-          <ShieldIcon size={18} />
-        </span>
-        <span>
-          <span className="block text-[13px] font-medium">MTD-ready</span>
-          <span className="block text-[11.5px] text-label">Digital records</span>
-        </span>
-      </div>
-
-      <div className="absolute -right-3 -bottom-8 z-20 hidden animate-float-slow rounded-2xl bg-night px-5 py-4 text-paper shadow-2xl sm:block lg:-right-10">
-        <p className="text-[10.5px] tracking-[0.2em] text-blush uppercase">
-          Next deadline
-        </p>
-        <p className="mt-1 font-serif text-2xl leading-none">31 January</p>
-        <p className="mt-1.5 text-[12px] text-paper/70">Reminder sent ✓</p>
-      </div>
-    </div>
-  );
-}
-
 export function Hero() {
   return (
     <section id="top" className="relative isolate -mt-[84px] overflow-x-clip pt-[84px]">
       <div className="hero-bg" />
-      <div className="page grid items-center gap-16 pt-14 pb-24 md:pt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pt-24 lg:pb-32">
-        <div>
+      <div className="page pt-14 pb-24 md:pt-20 lg:pt-24 lg:pb-32">
+        <div className="max-w-4xl">
           <p className="intro inline-flex items-center gap-2.5 rounded-full border border-line bg-white/70 py-1.5 pr-4 pl-2 text-[13px] text-muted backdrop-blur">
             <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-medium tracking-[0.12em] text-paper">
               BEDFORD
             </span>
             Accountants in Bedford · Serving clients across the UK
           </p>
-          <h1 className="display intro intro-2 mt-8 text-[40px] sm:text-[52px] lg:text-[62px] lg:leading-[1.06]">
+          <h1 className="display intro intro-2 mt-8 text-[40px] sm:text-[56px] lg:text-[72px] lg:leading-[1.04]">
             We make day-to-day accounting{" "}
             <span className="text-shine italic">a breeze</span> so you can focus on what
             matters.
@@ -187,9 +71,6 @@ export function Hero() {
               </li>
             ))}
           </ul>
-        </div>
-        <div className="intro intro-3 lg:pl-6">
-          <HeroVisual />
         </div>
       </div>
     </section>

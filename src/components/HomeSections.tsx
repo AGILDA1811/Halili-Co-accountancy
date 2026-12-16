@@ -560,31 +560,8 @@ export function PrintSection() {
 export function About() {
   return (
     <section id="about" className="dark-glow scroll-mt-24 bg-night text-paper">
-      <div className="page grid items-center gap-16 py-24 md:py-32 lg:grid-cols-[0.9fr_1.1fr]">
-        <div data-reveal className="relative mx-auto w-full max-w-md">
-          <div
-            role="img"
-            aria-label="Marsela Halili monogram (portrait to be added)"
-            className="portrait-frame relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[2rem] border border-white/10"
-          >
-            <span className="font-serif text-[140px] leading-none text-paper/90 italic">
-              MH
-            </span>
-            <span className="absolute inset-6 rounded-[1.4rem] border border-white/10" />
-          </div>
-          <div className="card-float absolute -right-4 -bottom-6 flex items-center gap-3 px-5 py-4 text-ink sm:-right-8">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-peach text-clay-deep">
-              <SparkIcon size={18} />
-            </span>
-            <span>
-              <span className="block text-[13px] font-medium">VAT specialist</span>
-              <span className="block text-[11.5px] text-label">
-                Led a VAT team in London
-              </span>
-            </span>
-          </div>
-        </div>
-        <div data-reveal="2">
+      <div className="page py-24 md:py-32">
+        <div data-reveal className="mx-auto max-w-3xl">
           <p className="eyebrow eyebrow-light">Behind the practice</p>
           <h2 className="display text-[48px] md:text-[64px]">Marsela Halili</h2>
           <ul className="mt-5 mb-9 flex flex-wrap gap-2">

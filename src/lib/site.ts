@@ -171,7 +171,7 @@ export const faqs = [
   {
     question: "Do you only work with businesses in Bedford?",
     answer:
-      "No. Our office is at 37 Mill Street in Bedford, but we work with sole traders, landlords and limited companies across the UK by phone, video and email.",
+      "No. Our office is at 37 Mill Street in Bedford, but we work with sole traders, landlords and limited companies across the UK by phone, email or in person.",
   },
   {
     question: "How do your fees work?",

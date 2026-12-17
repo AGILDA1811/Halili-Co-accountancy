@@ -189,11 +189,6 @@ export const faqs = [
       "Making Tax Digital for Income Tax applies to sole traders and landlords registered for Self Assessment whose qualifying income from self-employment or property goes over the threshold. That threshold was £50,000 (based on 2024/25 income) from April 2026, then drops to £30,000 from April 2027 and £20,000 from April 2028.",
   },
   {
-    question: "Am I ready for Making Tax Digital for Income Tax?",
-    answer:
-      "If you are self-employed or a landlord, MTD for Income Tax changes how you keep records and report to HMRC. We help you choose software, set up digital records and submit your quarterly updates.",
-  },
-  {
     question: "Which accounting software do you support?",
     answer:
       "We work daily in Xero and QuickBooks. If you are already on one we work in your existing file; if you are starting fresh we help you choose, set it up and learn it.",
